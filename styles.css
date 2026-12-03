@@ -1,0 +1,340 @@
+:root{--navy:#101d36;--navy2:#172947;--navy3:#203653;--gold:#c8a75e;--gold2:#e1c783;--cream:#f7f5f0;--ink:#1b2636;--muted:#697487;--white:#fff;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 48px));margin:auto}.topline{background:#0b162b;color:#d8dce5;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.topline-inner{height:34px;display:flex;align-items:center;justify-content:space-between}.topline-inner span:last-child{color:var(--gold2)}.header{height:88px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 5px 24px #0b162b0a}.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between}.brand,.footer-brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:contain}.brand span,.footer-brand span{display:flex;flex-direction:column;gap:3px}.brand strong,.footer-brand strong{font-family:var(--serif);font-size:15px;letter-spacing:.09em;color:var(--navy);font-weight:600}.brand small,.footer-brand small{font-size:8px;letter-spacing:.16em;color:#68758a}.nav{display:flex;align-items:center;gap:34px;font-size:12px;color:#3f4a5b}.nav>a:not(.nav-cta):hover,.footer a:hover{color:#a17b31}.nav-cta{padding:13px 18px;background:var(--navy);color:#fff!important;font-size:11px;letter-spacing:.04em}.nav-cta span{color:var(--gold2);margin-left:12px}.menu-toggle{display:none;background:none;border:0}.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:74px 0 25px}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 77% 42%,#304564 0,transparent 44%),linear-gradient(110deg,#101d36 15%,#172945 100%);opacity:.95}.hero-glow{position:absolute;width:540px;height:540px;border:1px solid #c8a75e24;border-radius:50%;right:4%;top:8%;box-shadow:0 0 0 48px #c8a75e08,0 0 0 100px #c8a75e05}.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:80px;min-height:500px}.eyebrow,.section-kicker{font-size:10px;letter-spacing:.2em;color:var(--gold2);display:flex;align-items:center;gap:12px}.eyebrow span{height:1px;width:28px;background:var(--gold)}h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(42px,5vw,64px);line-height:1.12;margin:25px 0 22px;max-width:620px}h1 em,h2 em{font-weight:500;color:var(--gold2)}.hero-lead{max-width:510px;color:#c4ccda;font-size:15px;line-height:1.85}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:17px 22px;font-size:11px;font-weight:700;letter-spacing:.04em;transition:.2s}.btn-gold{background:linear-gradient(120deg,#c19d50,#e1c783);color:#142039}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 28px #c8a75e35}.btn span{font-size:17px}.text-link{font-size:11px;color:#d6dbe4}.text-link span{color:var(--gold2);margin-left:8px}.hero-proof{display:flex;align-items:center;gap:14px;margin-top:55px}.proof-mark{width:34px;height:34px;border:1px solid #c8a75e80;border-radius:50%;display:grid;place-items:center;color:var(--gold2)}.hero-proof strong,.hero-proof small{display:block}.hero-proof strong{font-size:11px;font-weight:600}.hero-proof small{font-size:10px;color:#9eabc0;margin-top:5px}.hero-visual{position:relative;max-width:430px;justify-self:center;width:100%;padding:14px 20px 45px 0}.portrait-frame{height:490px;position:relative;overflow:hidden;background:#263b58;border:1px solid #c8a75e70;box-shadow:22px 22px 0 -10px #c8a75e}.portrait-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d1a31a6,transparent 40%)}.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 27%}.portrait-caption{position:absolute;bottom:65px;left:30px;z-index:2;display:flex;align-items:center;gap:13px}.caption-line{width:28px;height:1px;background:var(--gold2)}.portrait-caption strong,.portrait-caption small{display:block}.portrait-caption strong{font-family:var(--serif);font-size:19px;font-weight:500}.portrait-caption small{font-size:10px;color:#d6dce6;margin-top:5px}.seal{position:absolute;right:-16px;top:38px;width:86px;height:86px;border-radius:50%;background:#f5f0e4;color:var(--navy);border:1px solid var(--gold);outline:5px solid #f5f0e425;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.seal span{font-size:8px;letter-spacing:.2em}.seal strong{font-family:var(--serif);font-size:24px;color:#9b7937}.seal small{font-size:8px;margin-top:4px}.hero-bottom{position:relative;display:flex;align-items:center;gap:18px;margin-top:15px;color:#aeb8c8;font-size:9px;letter-spacing:.2em}.gold-rule{height:1px;width:50px;background:var(--gold)}.section-pad{padding:105px 0}.intro{background:var(--cream)}.intro-grid{display:grid;grid-template-columns:190px 1fr 230px;gap:45px;align-items:start}.section-kicker{color:#8f7137;font-size:9px;white-space:nowrap}.section-kicker span{font-family:var(--serif);font-size:17px;color:var(--gold)}.section-kicker i{height:1px;width:23px;background:var(--gold)}.intro-content h2,.approach h2{font-size:clamp(34px,4vw,48px);line-height:1.2;margin:0 0 25px;color:var(--navy)}.intro-content h2 em,.approach h2 em{color:#a8843e}.intro-content p{font-size:14px;line-height:1.95;color:#626d7c;margin:0 0 16px}.intro-content p strong{color:var(--navy)}.underlined-link{display:inline-block;margin-top:15px;padding-bottom:9px;border-bottom:1px solid var(--gold);font-size:11px;font-weight:700;color:var(--navy)}.underlined-link span{color:#a8843e;margin-left:12px}.intro-note{border-left:1px solid #d7c59d;padding:8px 0 8px 25px;margin-top:100px}.quote-mark{font-family:var(--serif);font-size:48px;color:var(--gold);line-height:.7}.intro-note p{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--navy)}.note-line{display:block;width:35px;height:2px;background:var(--gold);margin-top:22px}.services{background:var(--navy);color:#fff}.light{color:var(--gold2)}.services-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:25px 0 45px}.services-heading h2{font-size:clamp(40px,5vw,56px);margin:0}.services-heading p{max-width:350px;color:#b8c2d1;font-size:12px;line-height:1.8;margin:0 0 6px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff25;border-left:1px solid #ffffff25}.service-card{min-height:265px;padding:28px 30px 26px;position:relative;border-right:1px solid #ffffff25;border-bottom:1px solid #ffffff25;transition:.25s}.service-card:hover{background:#ffffff08;transform:translateY(-3px)}.service-number{position:absolute;right:26px;top:25px;color:#8190a5;font-size:10px;letter-spacing:.12em}.service-icon{width:42px;height:42px;border:1px solid #c8a75e75;color:var(--gold2);display:grid;place-items:center;font-size:22px;margin-bottom:27px}.service-card h3{font-family:var(--serif);font-size:20px;line-height:1.3;font-weight:500;max-width:280px;margin:0 0 12px}.service-card p{font-size:11px;line-height:1.8;color:#aeb9c9;max-width:300px;margin:0}.card-arrow{position:absolute;right:28px;bottom:24px;color:var(--gold2);font-size:16px}.approach{background:#fff}.approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px}.approach h2{max-width:450px;margin-top:27px}.approach-items{border-top:1px solid #e4e0d7}.approach-item{display:flex;gap:25px;padding:25px 0;border-bottom:1px solid #e4e0d7}.approach-item>span{font-family:var(--serif);color:#b08c49;font-size:18px}.approach-item h3{font-family:var(--serif);font-weight:500;color:var(--navy);font-size:20px;margin:0 0 7px}.approach-item p{font-size:12px;color:#6d7785;line-height:1.8;margin:0}.contact{background:var(--cream);padding-top:45px;padding-bottom:85px}.contact-panel{background:var(--navy);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:70px;padding:65px 70px;position:relative;overflow:hidden}.contact-panel:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #c8a75e24;border-radius:50%;right:-140px;bottom:-210px;box-shadow:0 0 0 45px #c8a75e08}.contact-copy,.contact-details{position:relative;z-index:1}.contact-copy h2{font-size:clamp(32px,4vw,45px);line-height:1.2;margin:25px 0 16px}.contact-copy p{font-size:12px;color:#b8c2d1;line-height:1.8;max-width:430px;margin-bottom:25px}.contact-details{border-left:1px solid #ffffff25;padding-left:50px;display:flex;flex-direction:column;justify-content:center;gap:25px}.contact-detail{display:flex;align-items:center;gap:16px}.detail-icon{width:38px;height:38px;border:1px solid #c8a75e70;color:var(--gold2);display:grid;place-items:center;font-size:18px}.contact-detail small,.contact-detail a{display:block}.contact-detail small{font-size:8px;letter-spacing:.2em;color:#aeb9c9;margin-bottom:6px}.contact-detail a{font-size:12px;color:#fff}.contact-detail a:hover{color:var(--gold2)}.contact-oab{padding-top:18px;border-top:1px solid #ffffff25;font-family:var(--serif);font-size:17px}.contact-oab span{display:block;font-family:var(--sans);font-size:10px;color:var(--gold2);margin-top:6px}.footer{background:#0b162b;color:#aeb8c8}.footer-main{padding:38px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}.footer-brand img{width:52px;height:52px;object-fit:contain}.footer-brand strong{color:#f4f0e7}.footer-brand small{color:#9da9bc}.footer-main>p{font-size:11px;line-height:1.8;color:#aeb8c8}.footer-social{display:flex;gap:22px;font-size:11px}.footer-bottom{border-top:1px solid #ffffff1c;padding:17px 0 22px;display:flex;justify-content:space-between;gap:20px;font-size:9px;color:#8996aa}.dev-credit a{color:var(--gold2);font-weight:700}.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:15;background:#c9a85e;color:#13213a;display:flex;align-items:center;gap:9px;padding:13px 17px;border-radius:30px;box-shadow:0 8px 25px #07122645;font-size:11px;font-weight:700;transition:.2s}.whatsapp-float:hover{transform:translateY(-3px);background:#e2c985}.whatsapp-float span{font-size:18px}
+@media(max-width:900px){.nav{gap:18px}.hero-grid{gap:35px}.portrait-frame{height:430px}.intro-grid{grid-template-columns:150px 1fr;gap:30px}.intro-note{grid-column:2;margin-top:5px;max-width:420px}.approach-grid{gap:45px}.contact-panel{gap:35px;padding:55px 45px}.contact-details{padding-left:30px}}
+@media(max-width:680px){.container{width:min(100% - 36px,520px)}.topline-inner{height:30px;font-size:8px}.header{height:72px}.brand img{width:42px;height:42px}.brand strong{font-size:13px}.brand small{font-size:7px}.menu-toggle{display:flex;flex-direction:column;gap:5px;padding:10px}.menu-toggle i{width:23px;height:2px;background:var(--navy);display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px 24px 25px;box-shadow:0 15px 20px #0b162b15;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav>a{padding:13px 0;border-bottom:1px solid #ece9e2}.nav .nav-cta{margin-top:12px;text-align:center;padding:15px}.hero{padding:48px 0 22px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{order:1}.hero-visual{order:2;width:min(100%,390px);padding-right:12px;padding-bottom:35px}.portrait-frame{height:430px}.hero h1{font-size:43px;margin:20px 0 17px}.hero-lead{font-size:13px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px;margin-top:25px}.hero-proof{margin-top:30px}.hero-bottom{font-size:7px;letter-spacing:.12em;gap:9px}.gold-rule{width:25px}.seal{right:-3px;width:70px;height:70px}.section-pad{padding:70px 0}.intro-grid{grid-template-columns:1fr;gap:24px}.intro-content h2,.approach h2{font-size:36px}.intro-note{grid-column:auto;margin:5px 0 0 15px}.services-heading{display:block;margin:22px 0 30px}.services-heading h2{font-size:43px}.services-heading p{margin-top:14px}.service-grid{grid-template-columns:1fr}.service-card{min-height:225px;padding:25px}.service-icon{margin-bottom:20px}.approach-grid{grid-template-columns:1fr;gap:25px}.approach-item{gap:18px}.contact{padding:25px 0 60px}.contact-panel{grid-template-columns:1fr;gap:35px;padding:38px 25px}.contact-copy h2{font-size:35px}.contact-details{border-left:0;border-top:1px solid #ffffff25;padding:28px 0 0}.contact-detail a{font-size:11px;overflow-wrap:anywhere}.footer-main{align-items:flex-start;flex-direction:column;gap:18px;padding:32px 0}.footer-social{gap:18px}.footer-bottom{flex-direction:column;gap:9px;font-size:9px}.whatsapp-float{right:14px;bottom:14px;padding:12px 15px}.whatsapp-float b{font-size:10px}}
+
+
+/* Solicitação de agendamento */
+.booking{background:#f7f5f0;padding-top:88px;padding-bottom:92px}
+.booking-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.booking-intro h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1.2;color:var(--navy);margin:25px 0 18px}
+.booking-intro h2 em{color:#a8843e}
+.booking-intro>p{font-size:14px;line-height:1.9;color:#626d7c;max-width:390px}
+.booking-note{display:flex;gap:13px;align-items:flex-start;margin-top:30px;padding:17px 18px;border-left:2px solid var(--gold);background:#fffaf0;max-width:390px}
+.booking-note span{color:#a8843e}.booking-note p{margin:0;color:#6b6a62;font-size:11px;line-height:1.7}
+.booking-form{background:#fffaf1;border:1px solid #ded2b9;border-radius:15px;padding:28px 27px 25px;box-shadow:0 12px 35px #192a4010}
+.form-field{margin-bottom:17px}.form-field label{display:block;margin:0 0 9px;color:#242424;font-size:11px;font-weight:600}
+.form-field input,.form-field select{width:100%;height:46px;padding:0 12px;border:1px solid #bda77c;border-radius:9px;background:#fffaf1;color:#242424;font:14px var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-field input:focus,.form-field select:focus{border-color:#99702e;box-shadow:0 0 0 3px #c8a75e24}.form-field input::placeholder{color:#8a8985}.form-field select{cursor:pointer}
+.booking-submit{width:100%;height:47px;border:0;border-radius:9px;background:linear-gradient(110deg,#a77c38,#704512);color:#fff;font:700 12px var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.booking-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px #70451230}.booking-submit span{margin-left:4px}
+.form-privacy{margin:12px 0 0;text-align:center;color:#89857b;font-size:9px;line-height:1.5}
+@media(max-width:900px){.booking-layout{gap:38px}}
+@media(max-width:680px){.booking{padding:68px 0}.booking-layout{grid-template-columns:1fr;gap:28px}.booking-intro h2{font-size:36px}.booking-form{padding:23px 19px 20px}.form-field input,.form-field select{height:48px}}
+
+
+/* Ícones sociais redesenhados em SVG: silhuetas oficiais reconhecíveis,
+   aplicadas em dourado para harmonizar com a identidade visual. */
+.social-icon{width:21px;height:21px;display:block;fill:none;stroke:var(--gold2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.instagram-icon .instagram-dot{fill:var(--gold2);stroke:none}
+.detail-icon .social-icon{width:22px;height:22px;stroke:var(--gold2);stroke-width:1.7}
+.footer-social{align-items:center}
+.footer-social-link{display:inline-flex;align-items:center;gap:8px}
+.footer-social-link .social-icon{width:19px;height:19px}
+.whatsapp-float{gap:10px}
+.whatsapp-float .social-icon{width:21px;height:21px;stroke:#142039;stroke-width:1.8}
+.detail-icon{flex:0 0 38px}
+.date-input-wrap{position:relative}
+.date-input-wrap input[type="date"]{color-scheme:light;accent-color:#a8843e;padding-right:48px}
+.date-input-wrap input[type="date"]::-webkit-calendar-picker-indicator{position:absolute;right:0;top:0;width:46px;height:100%;opacity:0;cursor:pointer}
+.calendar-icon{position:absolute;right:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);fill:none;stroke:#9a7738;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.date-input-wrap:focus-within .calendar-icon{stroke:#6f4a17}
+.form-field input[type="date"]{font-variant-numeric:tabular-nums}
+@media(max-width:680px){.footer-social{gap:15px;flex-wrap:wrap}.footer-social-link span{font-size:10px}}
+
+
+/* Calendário próprio com a identidade azul-marinho, creme e dourado */
+.date-input-wrap{position:relative}
+.date-input-wrap>input#bookingDateDisplay{width:100%;height:46px;padding:0 48px 0 12px;border:1px solid #bda77c;border-radius:9px;background:#fffaf1;color:#242424;font:14px var(--sans);cursor:pointer;outline:none}
+.date-input-wrap>input#bookingDateDisplay:focus{border-color:#99702e;box-shadow:0 0 0 3px #c8a75e24}
+.date-input-wrap>input#bookingDateDisplay::placeholder{color:#8a8985}
+.calendar-trigger{position:absolute;right:0;top:0;width:46px;height:46px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;z-index:2}
+.calendar-icon{width:18px;height:18px;fill:none;stroke:#997638;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.calendar-trigger:hover .calendar-icon{stroke:#6f4a17}
+.calendar-popover{position:absolute;top:calc(100% + 9px);left:0;width:min(100%,330px);padding:15px;background:#fffaf1;border:1px solid #d8c69f;border-radius:12px;box-shadow:0 16px 38px #101d3626;z-index:30;color:var(--navy)}
+.calendar-popover[hidden]{display:none}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.calendar-month-label{font-family:var(--serif);font-size:15px;font-weight:600;text-transform:capitalize;color:var(--navy)}
+.calendar-nav{display:flex;gap:6px}
+.calendar-nav button{width:29px;height:29px;border:1px solid #ddcfb1;border-radius:7px;background:#f6f0e3;color:#8b682d;font-size:21px;line-height:1;cursor:pointer}
+.calendar-nav button:hover{background:#eadbb8}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calendar-weekdays{margin-bottom:7px}
+.calendar-weekdays span{font-size:10px;font-weight:700;color:#96763d;padding:5px 0}
+.calendar-day{height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:#26354b;font:12px var(--sans);cursor:pointer}
+.calendar-day:hover:not(:disabled){border-color:#c8a75e;background:#f2e8d2}
+.calendar-day.other-month{color:#b9b1a1}
+.calendar-day:disabled{color:#c9c2b5;cursor:not-allowed}
+.calendar-day.is-selected{background:var(--navy);color:#f4d991;border-color:var(--gold);font-weight:700;box-shadow:inset 0 0 0 1px #c8a75e}
+.calendar-day.is-today:not(.is-selected){border-color:#b08c49;color:#7a5925;font-weight:700}
+.calendar-foot{display:flex;justify-content:space-between;border-top:1px solid #e7ddc8;margin-top:11px;padding-top:10px}
+.calendar-foot button{border:0;background:transparent;color:#94702f;font:600 11px var(--sans);cursor:pointer;padding:4px 6px}
+.calendar-foot button:hover{color:#172947;text-decoration:underline}
+.social-icon.wa-bubble{fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-icon .wa-handset{fill:var(--gold2);stroke:none}
+.whatsapp-float .social-icon .wa-bubble{stroke:#142039}
+.whatsapp-float .social-icon .wa-handset{fill:#142039}
+@media(max-width:680px){.calendar-popover{width:100%;min-width:270px}.calendar-day{height:36px}}
+
+
+/* Maior destaque para a marca */
+.brand{gap:15px}
+.brand img{
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 7px #c8a75e35);
+  transform:scale(1.08);
+}
+.brand span{gap:5px}
+.brand strong{font-size:17px;letter-spacing:.105em}
+.brand small{font-size:8.5px;letter-spacing:.17em}
+.footer-brand{gap:13px}
+.footer-brand img{
+  width:68px;
+  height:68px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 6px #c8a75e30);
+}
+@media(max-width:680px){
+  .header{height:82px}
+  .brand{gap:10px}
+  .brand img{width:62px;height:62px;transform:scale(1.06)}
+  .brand strong{font-size:14px}
+  .brand small{font-size:7px;letter-spacing:.12em}
+  .nav{top:82px}
+  .footer-brand img{width:58px;height:58px}
+}
+
+
+/* WhatsApp: desenho unificado e alinhamento óptico em todos os pontos do site */
+.social-icon{
+  display:block;
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  overflow:visible;
+  vertical-align:middle;
+}
+.social-icon .wa-bubble{
+  fill:none;
+  stroke:var(--gold2);
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.social-icon .wa-handset{
+  fill:var(--gold2);
+  stroke:none;
+}
+.detail-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.detail-icon .social-icon{
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+}
+.footer-social-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+.footer-social-link .social-icon{
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+}
+.whatsapp-float{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+.whatsapp-float .social-icon{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+}
+.whatsapp-float b{line-height:1}
+
+
+/* O CTA flutuante desaparece ao chegar ao rodapé para não cobrir o crédito Dev. Okyak */
+.whatsapp-float{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  transition:opacity .22s ease, visibility .22s ease, transform .22s ease, background .2s;
+}
+.whatsapp-float.is-hidden-near-footer{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(12px);
+}
+
+
+/* Ajuste óptico final do telefone dentro do balão do WhatsApp */
+.social-icon .wa-handset{
+  fill:none !important;
+  stroke:var(--gold2);
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform:translate(4.8px, 4.8px) scale(.96);
+  transform-origin:16px 16px;
+}
+.whatsapp-float .social-icon .wa-handset{
+  stroke:#142039;
+}
+.detail-icon .social-icon .wa-handset,
+.footer-social-link .social-icon .wa-handset{
+  stroke:var(--gold2);
+}
+.whatsapp-float .social-icon{
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+}
+.detail-icon .social-icon{
+  width:21px;
+  height:21px;
+  flex:0 0 21px;
+}
+.footer-social-link .social-icon{
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+}
+
+
+/* Crédito de desenvolvimento discreto, sem perder a identificação/link */
+.dev-credit{
+  color:rgba(255,255,255,.48);
+  font-size:9px;
+  letter-spacing:.015em;
+  font-weight:400;
+}
+.dev-credit a{
+  color:rgba(201,168,94,.72);
+  font-size:9px;
+  font-weight:500;
+  text-decoration:none;
+  opacity:.88;
+  transition:color .2s ease, opacity .2s ease;
+}
+.dev-credit a:hover{
+  color:#e2c985;
+  opacity:1;
+  text-decoration:underline;
+}
+@media(max-width:680px){
+  .dev-credit,.dev-credit a{font-size:8px}
+}
+
+
+/* WhatsApp final: handset reduced and optically centered inside the speech bubble */
+.social-icon.whatsapp-icon,
+.detail-icon .social-icon:not(.instagram-icon),
+.footer-social-link .social-icon:not(.instagram-icon){
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  display:block;
+  overflow:visible;
+}
+.social-icon .wa-bubble{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.social-icon .wa-handset{
+  fill:currentColor;
+  stroke:none;
+}
+.contact-detail .detail-icon .social-icon{width:21px;height:21px;flex-basis:21px}
+.footer-social-link .social-icon{width:18px;height:18px;flex-basis:18px}
+.whatsapp-float .social-icon{width:21px;height:21px;flex-basis:21px}
+
+
+/* Símbolo WhatsApp clássico: balão circular com cauda e telefone preenchido.
+   A geometria é igual nos contatos, rodapé e botão flutuante; só muda a cor. */
+.social-icon.whatsapp-mark{
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  display:block;
+  color:var(--gold2);
+  overflow:visible;
+}
+.social-icon.whatsapp-mark .wa-bubble{
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:2.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.social-icon.whatsapp-mark .wa-handset{
+  fill:currentColor !important;
+  stroke:none !important;
+  transform:none !important;
+}
+.whatsapp-float .social-icon.whatsapp-mark{
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  color:#142039;
+}
+.detail-icon .social-icon.whatsapp-mark{
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+}
+.footer-social-link .social-icon.whatsapp-mark{
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+}
+
+
+/* Marca WhatsApp clássica, redesenhada com telefone proporcional e centralizado */
+.social-icon.whatsapp-mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  overflow: visible;
+  color: var(--gold2);
+  vertical-align: middle;
+}
+.social-icon.whatsapp-mark .wa-bubble {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.social-icon.whatsapp-mark .wa-handset {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+.whatsapp-float .social-icon.whatsapp-mark {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+  color: #17243f;
+}
+.detail-icon .social-icon.whatsapp-mark {
+  width: 23px;
+  height: 23px;
+  flex-basis: 23px;
+}
+.footer-social-link .social-icon.whatsapp-mark {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
