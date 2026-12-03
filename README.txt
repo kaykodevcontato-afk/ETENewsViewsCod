@@ -38,3 +38,13 @@ WHATSAPP: símbolo redesenhado com balão proporcional e telefone menor, central
 Ícone WhatsApp atualizado conforme a referência enviada: balão circular com cauda inferior esquerda e telefone preenchido no centro. Mantida a mesma geometria nos três pontos do site; dourado nos contatos/rodapé e azul-marinho no botão flutuante.
 
 CORREÇÃO FINAL DO ÍCONE WHATSAPP: redesenhado com balão de conversa e telefone diagonal em proporções equilibradas, alinhado ao centro visual. Aplicado igualmente no contato, rodapé e botão flutuante, usando as cores da identidade visual.
+
+AJUSTE FINO DO WHATSAPP: telefone interno reduzido para 78% e centralizado opticamente dentro do balão, mantendo o contorno externo e as cores existentes. Aplicado nos três ícones.
+
+NOVO AJUSTE DO WHATSAPP: telefone interno reduzido novamente para 65% do desenho original e reposicionado para permanecer centralizado no balão. Aplicado nos três ícones.
+
+AJUSTE DE ESPAÇAMENTO DO WHATSAPP: telefone interno reduzido para 50% e reposicionado para deixar uma margem visível entre o telefone e a borda interna do balão. Aplicado nos três ícones do site.
+
+Ícone WhatsApp substituído pela silhueta da imagem de referência enviada pelo usuário. Fundo branco removido com transparência alfa; símbolo recolorido em dourado nos contatos/rodapé e azul-marinho no botão flutuante. Mantida a mesma forma original sem redesenho do telefone.
+
+PADRONIZAÇÃO DOS ÍCONES: Instagram e e-mail foram redesenhados em pictogramas monocromáticos dourados, com preenchimento/traços mais encorpados para acompanhar o estilo do ícone WhatsApp. Atualizados nos dados de contato e no rodapé; links mantidos.

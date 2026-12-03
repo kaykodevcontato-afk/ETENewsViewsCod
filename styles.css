@@ -338,3 +338,50 @@
   height: 19px;
   flex-basis: 19px;
 }
+
+
+/* Ícone WhatsApp: silhueta fiel à referência enviada, com fundo transparente */
+.social-icon.whatsapp-mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+  overflow: visible;
+}
+.detail-icon .social-icon.whatsapp-mark {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+}
+.footer-social-link .social-icon.whatsapp-mark {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+.whatsapp-float .social-icon.whatsapp-mark {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+}
+
+
+/* Ícones de Instagram e e-mail no mesmo padrão monocromático do WhatsApp */
+.social-icon.brand-mark {
+  display: block;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.detail-icon .social-icon.brand-mark {
+  width: 23px;
+  height: 23px;
+  flex-basis: 23px;
+}
+.footer-social-link .social-icon.brand-mark {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
