@@ -21,12 +21,11 @@
 
   <!-- BODY: tudo que aparece no site fica aqui. -->
   <body>
-    <!-- Seção do site. -->
-    <!-- HEADER: cabeçalho do site. -->
+        <!-- HEADER: cabeçalho do site. -->
     <header>
-      <!-- DIV: bloco usado para organizar os elementos. -->
+      <!-- Bloco que organiza os elementos. -->
       <div class="top">
-        <!-- DIV: organiza o conteúdo do cabeçalho. -->
+        <!-- Organiza o conteúdo do cabeçalho. -->
         <div class="wrap">
           <span>JORNAL ESTUDANTIL · ARCOVERDE, PERNAMBUCO</span>
           <span>EDIÇÃO DIGITAL</span>
@@ -57,14 +56,13 @@
           E NEWS
         </h1>
 
-        <!-- P: parágrafo de texto. -->
+        <!-- Texto de apresentação do jornal. -->
         <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
       </div>
 
       <div class="wrap double"></div>
 
-      <!-- Seção do site. -->
-      <!--
+            <!--
         TAG <nav>: área de navegação do site.
         aria-label: nome acessível da navegação para leitores de tela.
       -->
@@ -72,7 +70,7 @@
         <div class="wrap navinner">
           <!-- Links das categorias do jornal. -->
           <div class="navlinks" id="categorias">
-          <!-- A: link para abrir uma categoria. -->
+          <!-- Link para escolher uma categoria. -->
           <a
             data-cat="Todas"
             href="index.html?categoria=Todas"
@@ -123,9 +121,9 @@
           </a>
           </div>
 
-          <!-- FORM: formulário de busca. -->
+          <!-- Formulário usado para buscar notícias. -->
           <form class="search" id="busca" role="search">
-            <!-- INPUT: campo onde o visitante digita o que deseja procurar. -->
+            <!-- Campo onde o visitante digita o que deseja procurar. -->
             <input
               type="search"
               id="termo"
@@ -134,7 +132,7 @@
               autocomplete="off"
             >
 
-            <!-- BUTTON: botão para fazer a busca. -->
+            <!-- Botão que inicia a busca. -->
             <button type="submit" aria-label="Pesquisar">
               Buscar
             </button>
@@ -143,7 +141,7 @@
       </nav>
     </header>
 
-    <!-- MAIN: conteúdo principal da página, incluindo destaque e lista de notícias. -->
+    <!-- Conteúdo principal do jornal. -->
     <main class="wrap" id="conteudo">
       <!-- Informações da edição do jornal. -->
       <div class="edition">
@@ -470,8 +468,7 @@
         </p>
       </section>
 
-      <!-- Seção do site. -->
-      <!-- TAG <section>: seção "Sobre" com informações do projeto e da equipe. -->
+            <!-- TAG <section>: seção "Sobre" com informações do projeto e da equipe. -->
       <section class="about" id="sobre">
         <div>
           <h2>Sobre o ETE NEWS</h2>
@@ -507,8 +504,7 @@
       </section>
     </main>
 
-    <!-- Seção do site. -->
-    <!-- TAG <footer>: rodapé com créditos e informações finais do site. -->
+        <!-- Rodapé com os créditos e as informações finais. -->
     <footer class="wrap">
       <div>
         <strong>ETE NEWS</strong>
@@ -523,8 +519,7 @@
       </div>
     </footer>
 
-    <!-- Seção do site. -->
-    <!--
+        <!--
       TAG <script>: conecta o arquivo JavaScript que controla as interações.
       src: caminho do arquivo JavaScript.
       defer: executa o script depois que o HTML for interpretado.

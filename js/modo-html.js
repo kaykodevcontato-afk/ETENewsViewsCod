@@ -1,11 +1,8 @@
-/* =========================================================
-   MODO DE DEMONSTRAÇÃO — HTML sem CSS
+/*
+ETE NEWS - BOTÃO DE HTML E CSS
 
-   Este arquivo é usado em noticia.html. Ao clicar na letra T,
-   o JavaScript ativa ou desativa o arquivo css/style.css.
-
-   addEventListener("click", ...) executa uma função quando há um clique.
-   ========================================================= */
+Este arquivo liga e desliga o CSS quando o visitante clica na letra T.
+*/
 
 const botaoModoHTML = document.getElementById('alternar-html');
 const folhaDeEstilo = document.querySelector('link[rel="stylesheet"][href*="style.css"]');

@@ -1,31 +1,28 @@
-/* ==========================================================================
-   ETE NEWS — FOLHA DE ESTILOS (CSS)
+/*
+========================================
+ETE NEWS - ARQUIVO CSS
+========================================
 
-   O CSS controla a aparência do site: cores, tamanhos, espaços e organização.
+Este arquivo cuida da aparência do site.
+Aqui ficam as cores, os tamanhos, os espaços
+ e a posição dos textos, imagens e botões.
 
-   COMO ESTUDAR ESTE ARQUIVO:
-   1. :root       -> guarda as cores que podem ser reutilizadas.
-   2. body        -> define a aparência geral da página.
-   3. cabeçalho   -> organiza o nome do jornal e o menu.
-   4. notícias    -> organiza imagens, títulos e cartões.
-   5. rodapé      -> apresenta informações finais do projeto.
-   6. @media      -> adapta o site para telas menores.
-
-   DICA: altere um valor por vez e salve o arquivo para observar o resultado.
-   ========================================================================== */
-
-/* =======================================================
-ETE NEWS — CSS DIDÁTICO
+ORGANIZAÇÃO:
 1. Cores e fontes
 2. Cabeçalho e menu
 3. Notícias e imagens
-4. Sobre, rodapé e acessibilidade
-5. Layout para celular
-6. Página da matéria
-======================================================= */
-/* [CSS 01] PALETA DE CORES.
-   :root permite criar variáveis que podem ser usadas em várias partes do CSS.
-   Exemplo: color: var(--ink) usa a cor guardada em --ink. */
+4. Sobre e rodapé
+5. Ajustes para celular
+6. Página da notícia
+
+DICA: mude um valor de cada vez e atualize
+a página para ver o resultado.
+========================================
+*/
+
+/* 1. CORES DO SITE
+   As cores abaixo ficam guardadas para serem usadas em outras partes.
+   Exemplo: var(--ink) usa a cor que está na variável --ink. */
 :root {
     /* Altere estas cores para personalizar o jornal. */
     --paper:#f5f1e8;
@@ -65,9 +62,9 @@ button,input {
     margin:auto
 }
 
-/* [CSS 02] CABEÇALHO E MENU.
-   O ponto (.) seleciona uma classe do HTML. Exemplo: .wrap seleciona class="wrap".
-   As propriedades abaixo controlam alinhamento, espaço, fonte e cores. */
+/* 2. CABEÇALHO E MENU
+   O ponto antes do nome indica uma classe do HTML.
+   Exemplo: .wrap muda a aparência do elemento class="wrap". */
 .top {
     border-bottom:1px solid var(--ink);
     padding:8px 0;
@@ -99,7 +96,7 @@ button,input {
     margin:11px 0
 }
 
-/* BOTÃO DISFARÇADO: mantém a letra T integrada ao título do jornal. */
+/* A letra T do título funciona como botão para ligar e desligar o CSS. */
 .mast h1 .css-toggle {
     appearance:none;
     border:0;
@@ -189,9 +186,8 @@ nav {
     cursor:pointer
 }
 
-/* [CSS 03] NOTÍCIAS.
-   display: grid organiza os elementos em colunas.
-   gap cria espaço entre eles. As demais regras ajustam texto e imagens. */
+/* 3. NOTÍCIAS
+   Estas regras organizam os títulos, textos, cartões e imagens. */
 .edition {
     display:flex;
     justify-content:space-between;
@@ -339,8 +335,8 @@ nav {
     grid-column:1/-1
 }
 
-/* [CSS 04] SOBRE E RODAPÉ.
-   Estas regras organizam a apresentação do projeto e os créditos da equipe. */
+/* 4. SOBRE E RODAPÉ
+   Aqui ficam as informações do projeto e os créditos da equipe. */
 .about {
     background:#e9e2d4;
     margin:37px 0 0;
@@ -400,9 +396,9 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     outline-offset:3px
 }
 
-/* [CSS 05] RESPONSIVIDADE.
-   @media aplica regras quando a tela tem determinada largura.
-   Assim o site se adapta a celulares e tablets. */
+/* 5. AJUSTES PARA CELULAR
+   @media permite mudar o visual quando a tela fica menor.
+   Assim o site também funciona em celulares e tablets. */
 @media(max-width:760px) {
     .lead {
         grid-template-columns:1fr
@@ -465,8 +461,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 
 }
 
-/* [CSS 06] PÁGINA DA MATÉRIA.
-   Estas classes também são usadas em noticia.html para mostrar o texto completo. */
+/* 6. PÁGINA DA NOTÍCIA
+   Estas regras organizam a página que mostra a notícia completa. */
 .article-page {
     max-width: 850px;
     margin: 32px auto;
@@ -504,8 +500,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     color: var(--red);
 }
 
-/* [CSS 07] IDENTIFICAÇÃO DO TRABALHO.
-   O conteúdo fica no HTML; aqui definimos apenas sua aparência. */
+/* 7. INFORMAÇÕES DA ESCOLA
+   O texto fica no HTML. Aqui mudamos somente sua aparência. */
 .school-info {
     margin-top:18px;
     padding:14px 17px;
@@ -529,8 +525,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 }
 
 
-/* BOTÃO DE DEMONSTRAÇÃO.
-   O JavaScript desativa temporariamente a folha de estilos para mostrar o HTML puro. */
+/* BOTÃO PARA MOSTRAR O HTML SEM O VISUAL DO CSS
+   O JavaScript usa este botão para desligar e ligar os estilos. */
 .demo-controls {
   display: flex;
   justify-content: flex-end;
@@ -562,7 +558,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 }
 
 
-/* A letra T do logotipo funciona como botão para ligar e desligar o CSS. */
+/* A letra T do título também pode ser usada para ligar e desligar o CSS. */
 .html-mode-trigger {
     all: unset;
     display: inline;
@@ -578,10 +574,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 }
 
 
-/* =========================================================
-   ÁREA 08 — CONTEÚDO DO HTML
-   O HTML guarda os textos e as imagens; o CSS define como eles aparecem.
-========================================================= */
+/* 8. IMAGENS E CONTEÚDO
+   O HTML guarda os textos e as imagens. O CSS organiza como aparecem. */
 
 .lead-image {
     display: block;

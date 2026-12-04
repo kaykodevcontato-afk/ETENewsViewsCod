@@ -1,11 +1,9 @@
-/* ==========================================================================
-   ETE NEWS — INTERAÇÕES (js/app.js)
+/*
+ETE NEWS - ARQUIVO PRINCIPAL DO JAVASCRIPT
 
-   JavaScript adiciona comportamento ao site. Neste arquivo estão: busca,
-   filtro por categoria, contador de notícias e botão para desligar o CSS.
-
-   HTML = estrutura e conteúdo. CSS = aparência. JavaScript = interações.
-   ========================================================================== */
+Este arquivo controla a busca, os filtros e o botão da letra T.
+O JavaScript faz as ações do site acontecerem.
+*/
 
 // LISTA: categorias que o visitante pode selecionar no menu.
 const categoriasDisponiveis = [

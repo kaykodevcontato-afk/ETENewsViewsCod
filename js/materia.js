@@ -1,11 +1,8 @@
-/* ==========================================================================
-   ETE NEWS — PÁGINA DE LEITURA (js/materia.js)
+/*
+ETE NEWS - PÁGINA DA NOTÍCIA
 
-   Este arquivo encontra a notícia escolhida e mostra seu conteúdo em noticia.html.
-   Ele usa o cadastro de js/noticias.js e as funções de js/utilidades.js.
-
-   const cria uma variável que não será substituída por outro valor.
-   ========================================================================== */
+Este arquivo procura a notícia escolhida e mostra seu conteúdo.
+*/
 
 // 1. MOSTRA A DATA NO CABEÇALHO.
 mostrarDataAtual();

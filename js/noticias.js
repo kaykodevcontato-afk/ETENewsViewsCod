@@ -1,14 +1,9 @@
-/* ==========================================================================
-   ETE NEWS — CADASTRO DE NOTÍCIAS (js/noticias.js)
+/*
+ETE NEWS - LISTA DE NOTÍCIAS
 
-   Este arquivo guarda os dados das notícias em uma lista chamada NOTICIAS.
-   Cada conjunto entre { } representa uma notícia.
-   Edite os textos e endereços das imagens para atualizar as matérias.
-
-   CAMPOS: id identifica a notícia; categoria organiza; titulo é a manchete;
-   resumo é a apresentação; data usa AAAA-MM-DD; autor identifica o texto;
-   imagem recebe o endereço da foto; conteudo guarda os parágrafos completos.
-   ========================================================================== */
+Aqui ficam os dados das notícias do jornal.
+Cada bloco entre chaves { } representa uma notícia.
+*/
 
 // ARRAY: lista de notícias. Cada objeto entre chaves representa uma matéria.
 const NOTICIAS = [

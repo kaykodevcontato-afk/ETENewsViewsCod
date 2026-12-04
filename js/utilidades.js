@@ -1,9 +1,9 @@
-/* ==========================================================================
-   ETE NEWS — FUNÇÕES COMPARTILHADAS (js/utilidades.js)
+/*
+ETE NEWS - FUNÇÕES DE AJUDA
 
-   Uma função é um bloco de código que executa uma tarefa.
-   As funções deste arquivo podem ser usadas na página inicial e na matéria.
-   ========================================================================== */
+Aqui ficam funções que ajudam outras partes do site.
+Uma função realiza uma tarefa quando é chamada.
+*/
 
 // 1. FORMATAÇÃO DE DATA
 // Converte AAAA-MM-DD em uma data legível no padrão brasileiro.
