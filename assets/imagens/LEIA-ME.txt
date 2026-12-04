@@ -5,4 +5,3 @@ Exemplo de caminho no HTML:
 <img src="assets/imagens/foto-noticia.jpg" alt="Descrição da imagem">
 
 Use nomes simples nos arquivos, sem espaços ou acentos.
-Esta pasta foi criada; as imagens ainda precisam ser adicionadas.
