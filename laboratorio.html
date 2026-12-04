@@ -195,17 +195,83 @@
       </div>
 
       <div class="nota-editor">
-        Agora os exemplos modificam elementos existentes do site real. Edite e clique em
-        “Aplicar código” — ou ative a aplicação automática.
+        O HTML agora edita várias partes reais do site: título, subtítulo, destaque, notícias,
+        imagem, rodapé e créditos. Use os blocos template e seus seletores.
       </div>
 
       <textarea id="code-html" class="ativa" spellcheck="false" aria-label="Código HTML"><!--
-HTML REAL: este conteúdo substitui o subtítulo que fica logo abaixo
-do nome ETE NEWS no cabeçalho do site.
-Você pode usar tags como <strong>, <em> e <span>.
+COMO EDITAR O SITE REAL:
+Cada <template> aponta para uma parte real do ETE NEWS.
+Altere o conteúdo entre as tags e clique em Aplicar código.
+
+data-target = seletor do elemento que será alterado.
+data-attribute = atributo HTML que será alterado (src, alt, href etc.).
+Sem data-attribute, o conteúdo interno do elemento é substituído.
 -->
-<strong>VOZES, HISTÓRIAS E IDEIAS</strong>
-<span> — ETE ARCOVERDE</span></textarea>
+
+<!-- 1. Texto pequeno acima do título do jornal -->
+<template data-target="#lab-brand-tag">
+  INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE
+</template>
+
+<!-- 2. Subtítulo abaixo do nome ETE NEWS -->
+<template data-target="#lab-html-target">
+  <strong>VOZES, HISTÓRIAS E IDEIAS</strong>
+  <span> — ETE ARCOVERDE</span>
+</template>
+
+<!-- 3. Categoria do destaque -->
+<template data-target="#lab-lead-category">
+  DESTAQUE · Tecnologia
+</template>
+
+<!-- 4. Título da notícia em destaque -->
+<template data-target="#lab-lead-title">
+  Novo título da notícia em destaque
+</template>
+
+<!-- 5. Resumo da notícia em destaque -->
+<template data-target="#lab-lead-summary">
+  Escreva aqui um novo resumo para a matéria principal.
+  Use <strong>negrito</strong> ou <em>itálico</em> se desejar.
+</template>
+
+<!-- 6. Título da área de notícias -->
+<template data-target="#titulo-noticias">
+  Últimas notícias da ETE
+</template>
+
+<!-- 7. Título do primeiro cartão de notícia -->
+<template data-target="#lab-news-title-1">
+  Novo título para o primeiro cartão
+</template>
+
+<!-- 8. Resumo do primeiro cartão -->
+<template data-target="#lab-news-summary-1">
+  Altere o resumo desta notícia para testar a edição de conteúdo.
+</template>
+
+<!-- 9. Texto do rodapé -->
+<template data-target="#lab-footer-school">
+  Jornal estudantil · Arcoverde, Pernambuco
+</template>
+
+<!-- 10. Créditos do projeto -->
+<template data-target="#lab-footer-credits">
+  Professor: Wellygton Carvalho · Desenvolvimento de Sistemas
+  <br>
+  Desenvolvido por: Equipe ETE NEWS
+</template>
+
+<!-- 11. Alterar a descrição (alt) da imagem de destaque -->
+<template data-target="#lab-lead-image" data-attribute="alt">
+  Fotografia principal da notícia em destaque
+</template>
+
+<!-- 12. Alterar o endereço da imagem de destaque (src) -->
+<template data-target="#lab-lead-image" data-attribute="src">
+  https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80
+</template></textarea>
 
       <textarea id="code-css" spellcheck="false" aria-label="Código CSS">/*
 CSS DO SITE REAL
@@ -324,7 +390,7 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
       </div>
 
       <div class="ajuda">
-        <b>Teste estas propriedades:</b> <code>color</code>, <code>background</code>,
+        <b>HTML:</b> altere os blocos <code>template</code> e use <code>data-target</code> para escolher o elemento. <code>data-attribute</code> permite mudar <code>src</code>, <code>alt</code> e outros atributos. <br><b>CSS:</b> teste estas propriedades: <code>color</code>, <code>background</code>,
         <code>flex-direction</code>, <code>width</code>, <code>height</code>,
         <code>border</code>, <code>font-size</code>, <code>text-align</code>,
         <code>white-space</code>, <code>grid-template-columns</code> e <code>hr</code>.
@@ -367,13 +433,40 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
     });
 
     function aplicarHtmlNoSite(documento) {
-      const alvoHtml = documento.getElementById('lab-html-target');
+      /*
+        O editor HTML usa blocos <template>.
+        Cada template indica qual elemento real do site será alterado.
+        data-target recebe um seletor CSS (por exemplo: #lab-lead-title).
+        data-attribute permite alterar atributos como src, alt ou href.
+      */
+      const areaTemporaria = documento.createElement('div');
+      areaTemporaria.innerHTML = editores.html.value;
 
-      if (!alvoHtml) {
-        throw new Error('Não encontrei #lab-html-target no cabeçalho do site.');
+      const modelos = areaTemporaria.querySelectorAll('template[data-target]');
+
+      if (modelos.length === 0) {
+        throw new Error(
+          'Adicione pelo menos um <template data-target="#id"> no editor HTML.'
+        );
       }
 
-      alvoHtml.innerHTML = editores.html.value;
+      modelos.forEach((modelo) => {
+        const seletor = modelo.dataset.target;
+        const alvo = documento.querySelector(seletor);
+
+        if (!alvo) {
+          console.warn('Alvo HTML não encontrado:', seletor);
+          return;
+        }
+
+        const atributo = modelo.dataset.attribute;
+
+        if (atributo) {
+          alvo.setAttribute(atributo, modelo.content.textContent.trim());
+        } else {
+          alvo.innerHTML = modelo.innerHTML.trim();
+        }
+      });
     }
 
     function aplicarCssNoSite(documento) {

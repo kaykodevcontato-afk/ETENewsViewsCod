@@ -43,7 +43,7 @@
       <!-- TAG <div>: agrupa logotipo, subtítulo e identificação do jornal. -->
       <!-- TAG <div class="mast">: área central da marca, título e subtítulo. -->
       <div class="mast wrap">
-        <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
+        <small id="lab-brand-tag">INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
 
         <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
         <h1>
@@ -226,14 +226,12 @@
         <div class="lead-copy">
           <!-- TAG <span>: marca um trecho pequeno de texto sem criar um bloco novo.
                class="kicker": aplica o estilo de rótulo/categoria. -->
-          <span class="kicker">DESTAQUE · Tecnologia</span>
+          <span class="kicker" id="lab-lead-category">DESTAQUE · Tecnologia</span>
           <!-- TAG <h2>: título de segundo nível, usado no destaque e nas seções. -->
-          <h2>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
-          <p>
-            Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+          <h2 id="lab-lead-title">Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
+          <p id="lab-lead-summary">Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
             provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
-            quatro casos, bastou uma credencial válida.
-          </p>
+            quatro casos, bastou uma credencial válida.</p>
           <p class="meta">
             Por Redação ETE NEWS · 13/11/2026
           </p>
@@ -272,6 +270,7 @@
           class: conecta a imagem às regras visuais do CSS.
         -->
         <img
+          id="lab-lead-image"
           class="lead-image"
           src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
           alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
@@ -328,8 +327,8 @@
           <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Tecnologia</span>
-            <h3>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
-            <p>
+            <h3 id="lab-news-title-1">Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
+            <p id="lab-news-summary-1">
               Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
               provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
               quatro casos, bastou uma credencial válida.
@@ -664,11 +663,10 @@
     <footer class="wrap">
       <div>
         <strong>ETE NEWS</strong>
-        <div>Jornal estudantil · Arcoverde, PE</div>
+        <div id="lab-footer-school">Jornal estudantil · Arcoverde, PE</div>
       </div>
 
-      <div>
-        Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+      <div id="lab-footer-credits">Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
         <!-- TAG <br>: quebra a linha sem iniciar um novo parágrafo. -->
         <br>
         Desenvolvido por: Angélica · Gabriele · Kayko
