@@ -37,24 +37,14 @@
         <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
 
         <!-- H1: título principal do site. A letra T é um botão para testar o HTML sem CSS. -->
-        <h1>
-          E
-          <!--
-            BOTÃO DISFARÇADO: a letra T alterna entre o site estilizado e o HTML puro.
-            type="button": evita enviar formulários.
-            aria-label: explica a função para leitores de tela.
-            aria-pressed: informa se o CSS está desativado (modo HTML puro).
-          -->
-          <button
-            class="css-toggle"
-            id="alternar-css"
-            type="button"
-            aria-label="Desativar estilos e visualizar HTML puro"
-            aria-pressed="false"
-            title="Alternar visualização HTML/CSS"
-          >T</button>
-          E NEWS
-        </h1>
+        <h1>E<!-- A letra T funciona como botão para alternar a visualização do site. --><button
+          class="css-toggle"
+          id="alternar-css"
+          type="button"
+          aria-label="Desativar estilos e visualizar HTML puro"
+          aria-pressed="false"
+          title="Alternar visualização HTML/CSS"
+        >T</button>E NEWS</h1>
 
         <!-- Texto de apresentação do jornal. -->
         <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
@@ -196,13 +186,22 @@
         </div>
 
         <!-- IMG: mostra a foto. Altere o endereço em src para trocar a imagem. -->
-        <img
-          class="lead-image"
-          src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
-          alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
-          title="Esta é uma imagem do ETE NEWS."
-          loading="eager"
+        <!-- Ao clicar na foto, a matéria completa abre em uma nova aba. -->
+        <a
+          class="foto-link"
+          href="noticia.html?id=projetos-tecnologia"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir a matéria completa sobre ataques hackers"
         >
+          <img
+            class="lead-image"
+            src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+            alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+            title="Clique para ler a matéria completa."
+            loading="eager"
+          >
+        </a>
       </section>
 
       <!-- ÁREA 03B — LISTA DE NOTÍCIAS: cada ARTICLE representa um cartão. -->
@@ -228,13 +227,22 @@
           data-categoria="Tecnologia"
         >
           <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
-          <img
-            class="thumb-image"
-            src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
-            alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
-            loading="lazy"
-          title="Esta é uma imagem do ETE NEWS."
-        >
+          <!-- Clique na foto para abrir a matéria completa em outra aba. -->
+          <a
+            class="foto-link"
+            href="noticia.html?id=projetos-tecnologia"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir a matéria completa: projetos-tecnologia"
+          >
+            <img
+              class="thumb-image"
+              src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+              alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+              loading="lazy"
+            title="Esta é uma imagem do ETE NEWS."
+          >
+          </a>
 
           <!-- DIV: reúne as informações da notícia. -->
           <div class="story-content">
@@ -283,13 +291,22 @@
           data-categoria="Eventos"
         >
           <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
-          <img
-            class="thumb-image"
-            src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
-            alt="Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA"
-            loading="lazy"
-          title="Esta é uma imagem do ETE NEWS."
-        >
+          <!-- Clique na foto para abrir a matéria completa em outra aba. -->
+          <a
+            class="foto-link"
+            href="noticia.html?id=Tempestade%20solar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir a matéria completa: Tempestade solar"
+          >
+            <img
+              class="thumb-image"
+              src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
+              alt="Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA"
+              loading="lazy"
+            title="Esta é uma imagem do ETE NEWS."
+          >
+          </a>
 
           <!-- DIV: reúne as informações da notícia. -->
           <div class="story-content">
@@ -329,13 +346,22 @@
           data-categoria="Projetos"
         >
           <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
-          <img
-            class="thumb-image"
-            src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
-            alt="Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige"
-            loading="lazy"
-          title="Esta é uma imagem do ETE NEWS."
-        >
+          <!-- Clique na foto para abrir a matéria completa em outra aba. -->
+          <a
+            class="foto-link"
+            href="noticia.html?id=Alemanha%20vai%20testar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir a matéria completa: Alemanha vai testar"
+          >
+            <img
+              class="thumb-image"
+              src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
+              alt="Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige"
+              loading="lazy"
+            title="Esta é uma imagem do ETE NEWS."
+          >
+          </a>
 
           <!-- DIV: reúne as informações da notícia. -->
           <div class="story-content">
@@ -375,13 +401,22 @@
           data-categoria="Escola"
         >
           <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
-          <img
-            class="thumb-image"
-            src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
-            alt="Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um projeto para escolas professor robô."
-            loading="lazy"
-          title="Esta é uma imagem do ETE NEWS."
-        >
+          <!-- Clique na foto para abrir a matéria completa em outra aba. -->
+          <a
+            class="foto-link"
+            href="noticia.html?id=Robô%20humanoide"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir a matéria completa: Robô humanoide"
+          >
+            <img
+              class="thumb-image"
+              src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
+              alt="Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um projeto para escolas professor robô."
+              loading="lazy"
+            title="Esta é uma imagem do ETE NEWS."
+          >
+          </a>
 
           <!-- DIV: reúne as informações da notícia. -->
           <div class="story-content">
@@ -424,13 +459,22 @@
           data-categoria="Games"
         >
           <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
-          <img
-            class="thumb-image"
-            src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
-            alt="The Sims 4 dá pacotes grátis de criadores até 14 de janeiro"
-            loading="lazy"
-          title="Esta é uma imagem do ETE NEWS."
-        >
+          <!-- Clique na foto para abrir a matéria completa em outra aba. -->
+          <a
+            class="foto-link"
+            href="noticia.html?id=The%20Sims%204"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir a matéria completa: The Sims 4"
+          >
+            <img
+              class="thumb-image"
+              src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
+              alt="The Sims 4 dá pacotes grátis de criadores até 14 de janeiro"
+              loading="lazy"
+            title="Esta é uma imagem do ETE NEWS."
+          >
+          </a>
 
           <!-- DIV: reúne as informações da notícia. -->
           <div class="story-content">

@@ -14,6 +14,9 @@ ORGANIZAÇÃO:
 4. Sobre e rodapé
 5. Ajustes para celular
 6. Página da notícia
+
+DICA: mude um valor de cada vez e atualize
+a página para ver o resultado.
 ========================================
 */
 
@@ -90,7 +93,8 @@ button,input {
     font-size:clamp(50px,10vw,112px);
     letter-spacing:-.075em;
     line-height:.95;
-    margin:11px 0
+    margin:11px 0;
+    white-space:nowrap
 }
 
 /* A letra T do título funciona como botão para ligar e desligar o CSS. */
@@ -639,4 +643,17 @@ button:focus-visible,a:focus-visible,input:focus-visible {
         min-height: 220px;
         max-height: 340px;
     }
+}
+
+
+/* Link que envolve a foto e abre a matéria completa. */
+.foto-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mostra que a foto pode ser clicada. */
+.foto-link:hover {
+    cursor: pointer;
 }
