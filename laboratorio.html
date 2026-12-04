@@ -195,7 +195,7 @@
       </div>
 
       <div class="nota-editor">
-        Edite exemplos de conteúdo do site real: identificação, subtítulo, notícia em destaque, títulos, resumos, imagem e rodapé. Cada bloco mostra o HTML que você pode modificar.
+        Edite exemplos reais do site: textos, notícias, imagem, tamanho da imagem e rodapé. No HTML, altere o atributo style para aumentar ou diminuir a largura da imagem.
       </div>
 
       <textarea id="code-html" class="ativa" spellcheck="false" aria-label="Exemplos de edição HTML" placeholder="Carregando exemplos de edição HTML..."></textarea>
@@ -317,7 +317,7 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
       </div>
 
       <div class="ajuda">
-        <b>HTML:</b> altere os textos entre as tags e os atributos indicados nos exemplos. Para trocar a foto, edite o endereço em <code>src</code>. Não apague as linhas <code>&lt;template&gt;</code> nem os atributos <code>data-target</code>. <br><b>CSS:</b> teste estas propriedades: <code>color</code>, <code>background</code>,
+        <b>HTML:</b> altere os textos entre as tags e os atributos indicados nos exemplos. Para trocar a foto, edite <code>src</code>. Para aumentar ou diminuir a imagem, edite o exemplo de <code>style</code>: use <code>width: 100%</code> para ocupar toda a largura, <code>width: 70%</code> para menor ou <code>width: 50%</code> para metade. Mantenha <code>height: auto</code> para não deformar a foto. Não apague as linhas <code>&lt;template&gt;</code> nem os atributos <code>data-target</code>. <br><b>CSS:</b> teste estas propriedades: <code>color</code>, <code>background</code>,
         <code>flex-direction</code>, <code>width</code>, <code>height</code>,
         <code>border</code>, <code>font-size</code>, <code>text-align</code>,
         <code>white-space</code>, <code>grid-template-columns</code> e <code>hr</code>.
@@ -383,7 +383,15 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
   Estudantes em ambiente escolar
 </template>
 
-<!-- EXEMPLO 8: informações do rodapé -->
+<!-- EXEMPLO 8: TAMANHO DA IMAGEM PRINCIPAL (HTML / atributo style) -->
+<!-- Aumentar: use width: 100%. Diminuir: use width: 70% ou width: 50%.
+     height: auto mantém a proporção original da imagem.
+     Para centralizar quando estiver menor, use display: block e margin: auto. -->
+<template data-target="#lab-lead-image" data-attribute="style">
+  width: 70%; height: auto; display: block; margin: 0 auto;
+</template>
+
+<!-- EXEMPLO 9: informações do rodapé -->
 <template data-target="#lab-footer-school">
   Jornal estudantil · Arcoverde, PE
 </template>
