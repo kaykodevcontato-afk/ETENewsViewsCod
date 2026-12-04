@@ -385,19 +385,36 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
   Estudantes em ambiente escolar
 </template>
 
-<!-- EXEMPLO 8: TAMANHO DA IMAGEM PRINCIPAL (HTML / atributo style) -->
-<!-- Aumentar: use width: 100%. Diminuir: use width: 70% ou width: 50%.
-     height: auto mantém a proporção original da imagem.
-     Para centralizar quando estiver menor, use display: block e margin: auto. -->
+<!-- EXEMPLO 8: TAMANHO DA IMAGEM E ESPAÇO ATÉ AS BORDAS DO BOX -->
+<!--
+  width: largura da imagem. Use 100%, 90%, 70% ou 50%.
+  max-width: impede que a imagem ultrapasse a largura disponível.
+  height: auto: mantém a proporção original, sem deformar.
+  margin: cria espaço FORA da imagem, entre ela e as bordas do box.
+  margin: 20px auto = 20px em cima/baixo e centraliza nas laterais.
+  Para aumentar o espaço lateral, reduza width (ex.: 85% ou 70%).
+  Para controlar cada lado: margin: 20px 24px 30px 24px;
+  A ordem é: superior, direita, inferior, esquerda.
+  padding é espaço interno do elemento; não substitui margin neste exemplo.
+  object-fit: cover: preenche a área sem distorcer a imagem.
+  border-radius: arredonda os cantos da imagem.
+-->
 <template data-target="#lab-lead-image" data-attribute="style">
-  width: 70%;
+  width: 90%;
   max-width: 100%;
   height: auto;
   display: block;
-  margin: 0 auto;
+  margin: 20px auto;
   object-fit: cover;
   border-radius: 12px;
 </template>
+
+<!-- TESTE DE ESPAÇAMENTO:
+  Mais afastada das laterais: width: 80%; margin: 20px auto;
+  Quase toda a largura: width: 95%; margin: 12px auto;
+  Mais espaço em cima: margin-top: 30px;
+  Mais espaço embaixo: margin-bottom: 30px;
+-->
 
 <!-- EXEMPLO 9: informações do rodapé -->
 <template data-target="#lab-footer-school">
