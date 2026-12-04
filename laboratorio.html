@@ -124,8 +124,10 @@
       padding: 15px;
       background: #0c151d;
       color: #d9e7ee;
-      font: 12px/1.65 Consolas, Monaco, monospace;
+      font: 13px/1.8 Consolas, Monaco, monospace;
       tab-size: 2;
+      overflow: auto;
+      white-space: pre;
       white-space: pre;
     }
 
@@ -388,7 +390,13 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
      height: auto mantém a proporção original da imagem.
      Para centralizar quando estiver menor, use display: block e margin: auto. -->
 <template data-target="#lab-lead-image" data-attribute="style">
-  width: 70%; height: auto; display: block; margin: 0 auto;
+  width: 70%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 12px;
 </template>
 
 <!-- EXEMPLO 9: informações do rodapé -->
@@ -396,7 +404,9 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
   Jornal estudantil · Arcoverde, PE
 </template>
 <template data-target="#lab-footer-credits">
-  Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2<br>Desenvolvido por: Equipe ETE NEWS
+  Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+  <br>
+  Desenvolvido por: Equipe ETE NEWS
 </template>`;
 
     const exemplosOriginais = {
@@ -405,6 +415,51 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
       js: editores.js.value
     };
     editores.html.value = exemploHtml;
+
+    // Facilita a indentação no editor: Tab insere espaços e Enter mantém o recuo.
+    Object.values(editores).forEach((editor) => {
+      editor.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Tab') {
+          evento.preventDefault();
+          const inicio = editor.selectionStart;
+          const fim = editor.selectionEnd;
+          const texto = editor.value;
+          const recuo = '  ';
+
+          if (inicio !== fim) {
+            const linhaInicial = texto.lastIndexOf('\n', inicio - 1) + 1;
+            const trecho = texto.slice(linhaInicial, fim);
+            const linhas = trecho.split('\n');
+            const ajustado = evento.shiftKey
+              ? linhas.map((linha) => linha.startsWith(recuo) ? linha.slice(2) : linha.startsWith(' ') ? linha.slice(1) : linha).join('\n')
+              : linhas.map((linha) => recuo + linha).join('\n');
+            editor.setRangeText(ajustado, linhaInicial, fim, 'select');
+          } else if (evento.shiftKey) {
+            const linhaInicial = texto.lastIndexOf('\n', inicio - 1) + 1;
+            const antes = texto.slice(linhaInicial, inicio);
+            const remover = antes.endsWith(recuo) ? 2 : antes.endsWith(' ') ? 1 : 0;
+            if (remover) {
+              editor.setRangeText('', inicio - remover, inicio, 'end');
+            }
+          } else {
+            editor.setRangeText(recuo, inicio, fim, 'end');
+          }
+          editor.dispatchEvent(new Event('input', { bubbles: true }));
+          return;
+        }
+
+        if (evento.key === 'Enter' && editor.selectionStart === editor.selectionEnd) {
+          const inicio = editor.selectionStart;
+          const linhaInicial = editor.value.lastIndexOf('\n', inicio - 1) + 1;
+          const linha = editor.value.slice(linhaInicial, inicio);
+          const recuo = (linha.match(/^\s*/) || [''])[0];
+          const acrescentar = /[<{]\s*$/.test(linha) ? '  ' : '';
+          evento.preventDefault();
+          editor.setRangeText('\n' + recuo + acrescentar, inicio, inicio, 'end');
+          editor.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    });
 
     document.querySelectorAll('.aba').forEach((aba) => {
       aba.addEventListener('click', () => {
