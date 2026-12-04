@@ -3,214 +3,445 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ETE NEWS | Laboratório de Código</title>
+  <title>ETE NEWS | Laboratório de Código ao Vivo</title>
   <style>
-    :root { color-scheme: dark; --bg:#101820; --panel:#182632; --line:#344653; --text:#edf4f7; --muted:#a9bac5; --accent:#e0b34f; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 Arial,sans-serif; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 20px; background:#0b1218; border-bottom:1px solid var(--line); }
-    header strong { font-size:17px; letter-spacing:.04em; }
-    header span { color:var(--muted); font-size:12px; }
-    .layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; padding:14px; min-height:calc(100vh - 60px); }
-    .panel { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid var(--line); }
-    .panel-head h2 { margin:0; font-size:14px; }
-    .panel-head small { color:var(--muted); }
-    .preview-wrap { height:calc(100vh - 125px); min-height:500px; background:#fff; }
-    iframe { width:100%; height:100%; border:0; background:#fff; }
-    .editor { display:flex; flex-direction:column; min-height:calc(100vh - 90px); }
-    .tabs { display:flex; gap:6px; padding:10px 12px 0; }
-    .tab { border:1px solid var(--line); background:#111c25; color:var(--muted); padding:8px 14px; border-radius:7px 7px 0 0; cursor:pointer; font-weight:700; }
-    .tab.active { background:#263947; color:#fff; border-bottom-color:#263947; }
-    .editor-note { padding:9px 13px; color:var(--muted); font-size:12px; }
-    textarea { display:none; width:100%; flex:1; min-height:430px; resize:vertical; border:0; border-top:1px solid var(--line); outline:none; padding:15px; background:#0c151d; color:#d9e7ee; font:12px/1.65 Consolas,Monaco,monospace; tab-size:2; white-space:pre; }
-    textarea.active { display:block; }
-    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 13px; border-top:1px solid var(--line); }
-    button.action { border:0; border-radius:6px; padding:9px 13px; background:var(--accent); color:#1b1b1b; font-weight:700; cursor:pointer; }
-    button.secondary { background:#2b3c49; color:var(--text); }
-    #status { color:var(--muted); font-size:12px; }
-    .help { padding:0 14px 12px; color:var(--muted); font-size:12px; }
-    @media(max-width:900px) { .layout { grid-template-columns:1fr; } .preview-wrap { height:65vh; min-height:420px; } .editor { min-height:620px; } }
+    :root {
+      color-scheme: dark;
+      --fundo: #101820;
+      --painel: #182632;
+      --borda: #344653;
+      --texto: #edf4f7;
+      --suave: #a9bac5;
+      --destaque: #e0b34f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font: 14px/1.5 Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 20px;
+      background: #0b1218;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    header strong { font-size: 17px; letter-spacing: .04em; }
+    header span { color: var(--suave); font-size: 12px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(380px, .85fr);
+      gap: 14px;
+      padding: 14px;
+      min-height: calc(100vh - 60px);
+    }
+
+    .painel {
+      min-width: 0;
+      background: var(--painel);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .painel-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .painel-cabecalho h2 { margin: 0; font-size: 14px; }
+    .painel-cabecalho small { color: var(--suave); }
+
+    .preview-area {
+      height: calc(100vh - 125px);
+      min-height: 560px;
+      background: #fff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .editor {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 90px);
+    }
+
+    .abas {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 0;
+    }
+
+    .aba {
+      border: 1px solid var(--borda);
+      background: #111c25;
+      color: var(--suave);
+      padding: 8px 14px;
+      border-radius: 7px 7px 0 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .aba.ativa {
+      background: #263947;
+      color: #fff;
+      border-bottom-color: #263947;
+    }
+
+    .nota-editor {
+      padding: 9px 13px;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    textarea {
+      display: none;
+      width: 100%;
+      flex: 1;
+      min-height: 500px;
+      resize: vertical;
+      border: 0;
+      border-top: 1px solid var(--borda);
+      outline: none;
+      padding: 15px;
+      background: #0c151d;
+      color: #d9e7ee;
+      font: 12px/1.65 Consolas, Monaco, monospace;
+      tab-size: 2;
+      white-space: pre;
+    }
+
+    textarea.ativa { display: block; }
+
+    .acoes {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-top: 1px solid var(--borda);
+    }
+
+    button.acao {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 13px;
+      background: var(--destaque);
+      color: #1b1b1b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secundario { background: #2b3c49; color: var(--texto); }
+    #status { color: var(--suave); font-size: 12px; }
+    .ajuda { padding: 0 14px 12px; color: var(--suave); font-size: 12px; }
+
+    @media (max-width: 1050px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-area { height: 70vh; min-height: 480px; }
+      .editor { min-height: 650px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <strong>ETE NEWS <span> / LABORATÓRIO DE CÓDIGO</span></strong>
-    <span>Edite os exemplos e veja o resultado na tela ao lado.</span>
+    <span>Edite os códigos e veja as mudanças no site verdadeiro.</span>
   </header>
 
   <main class="layout">
-    <section class="panel" aria-label="Visualização ao vivo do site">
-      <div class="panel-head">
-        <h2>LIVE VIEW — SITE</h2>
-        <small>Pré-visualização</small>
+    <section class="painel" aria-label="Site ETE NEWS real">
+      <div class="painel-cabecalho">
+        <h2>LIVE VIEW — SITE REAL</h2>
+        <small>index.html</small>
       </div>
-      <div class="preview-wrap">
-        <iframe id="preview" src="index.html" title="Visualização ao vivo do ETE NEWS"></iframe>
+      <div class="preview-area">
+        <iframe
+          id="preview"
+          src="index.html"
+          title="Site ETE NEWS real — visualização ao vivo"
+        ></iframe>
       </div>
     </section>
 
-    <section class="panel editor" aria-label="Editor de códigos">
-      <div class="panel-head">
+    <section class="painel editor" aria-label="Editor de códigos">
+      <div class="painel-cabecalho">
         <h2>EDITOR DE CÓDIGO</h2>
         <small>HTML · CSS · JS</small>
       </div>
-      <div class="tabs" role="tablist" aria-label="Linguagem de programação">
-        <button class="tab active" type="button" data-tab="html">HTML</button>
-        <button class="tab" type="button" data-tab="css">CSS</button>
-        <button class="tab" type="button" data-tab="js">JS</button>
+
+      <div class="abas" role="tablist" aria-label="Linguagem de programação">
+        <button class="aba ativa" type="button" data-tab="html">HTML</button>
+        <button class="aba" type="button" data-tab="css">CSS</button>
+        <button class="aba" type="button" data-tab="js">JS</button>
       </div>
-      <div class="editor-note">Os exemplos abaixo alteram uma área de demonstração no site. O conteúdo original das notícias é preservado.</div>
 
-      <textarea id="code-html" class="active" spellcheck="false" aria-label="Código HTML"><section class="aula-demo">
-  <p class="demo-etiqueta">EXPERIMENTO AO VIVO</p>
-  <h2 id="demo-titulo">Meu primeiro teste no ETE NEWS</h2>
-  <p class="demo-texto">Edite este HTML, CSS ou JavaScript e observe a mudança na visualização ao lado.</p>
-  <img class="demo-imagem" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Ambiente de estudo e trabalho">
-  <hr>
-  <p id="demo-mensagem">Esta é uma área de demonstração.</p>
-</section></textarea>
+      <div class="nota-editor">
+        Agora os exemplos modificam elementos existentes do site real. Edite e clique em
+        “Aplicar código” — ou ative a aplicação automática.
+      </div>
 
-      <textarea id="code-css" spellcheck="false" aria-label="Código CSS">/* CORES: experimente trocar os valores. */
-.aula-demo {
-  --cor-fundo: #f5f1e8;
-  --cor-texto: #1b1b1b;
-  --cor-destaque: #9c2425;
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
+      <textarea id="code-html" class="ativa" spellcheck="false" aria-label="Código HTML"><!--
+HTML REAL: este conteúdo substitui o subtítulo que fica logo abaixo
+do nome ETE NEWS no cabeçalho do site.
+Você pode usar tags como <strong>, <em> e <span>.
+-->
+<strong>VOZES, HISTÓRIAS E IDEIAS</strong>
+<span> — ETE ARCOVERDE</span></textarea>
 
-  /* ORIENTAÇÃO: row (lado a lado) ou column (um abaixo do outro). */
+      <textarea id="code-css" spellcheck="false" aria-label="Código CSS">/*
+CSS DO SITE REAL
+Experimente alterar os seletores e os valores abaixo.
+As regras atingem o cabeçalho, destaque e notícias reais.
+*/
+
+/* COR, TAMANHO E ALINHAMENTO DO TÍTULO PRINCIPAL */
+.mast h1 {
+  color: #9c2425;
+  font-size: 76px;
+  text-align: center;
+}
+
+/* COR DE FUNDO, BORDA E ORIENTAÇÃO DO DESTAQUE */
+.lead {
+  background: #f5e9d8;
+  border: 3px solid #9c2425;
+  border-radius: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-direction: row;
+  gap: 20px;
+}
 
-  /* BORDA e ESPAÇAMENTO. */
-  border: 3px solid var(--cor-destaque);
+/* TAMANHO E BORDA DA IMAGEM PRINCIPAL */
+.lead-image {
+  width: 42%;
+  height: 320px;
+  object-fit: cover;
+  border: 5px solid #9c2425;
   border-radius: 12px;
-  padding: 20px;
-  margin: 18px;
-  font-family: Arial, sans-serif;
 }
 
-/* TAMANHO DA LETRA e ALINHAMENTO. */
-.aula-demo h2 {
-  color: var(--cor-destaque);
-  font-size: 30px;
+/* TAMANHO, COR E ALINHAMENTO DOS TÍTULOS DAS NOTÍCIAS */
+.story h2,
+.story h3 {
+  color: #9c2425;
+  font-size: 25px;
   text-align: left;
-  margin: 0;
 }
 
-.aula-demo .demo-texto {
-  font-size: 16px;
+/* QUEBRA DE LINHA E ALINHAMENTO DOS RESUMOS */
+.story p {
   text-align: left;
-  white-space: normal; /* normal quebra linha; nowrap mantém em uma linha. */
+  white-space: normal;
+  line-height: 1.6;
 }
 
-/* TAMANHO da imagem e orientação do corte. */
-.aula-demo .demo-imagem {
+/* LINHAS DE SEPARAÇÃO ENTRE BLOCOS */
+.sectionhead {
+  border-top: 3px solid #9c2425;
+  border-bottom: 3px solid #9c2425;
+  padding: 14px 0;
+}
+
+/* ORIENTAÇÃO DOS CARTÕES: row ou column */
+.newsgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* BORDA DAS IMAGENS DOS CARTÕES */
+.thumb-image {
   width: 100%;
-  max-width: 420px;
   height: 190px;
   object-fit: cover;
-  border: 4px solid #d4c6b3;
-  border-radius: 8px;
+  border: 3px solid #9c2425;
+  border-radius: 10px;
 }
 
-/* LINHA DE SEPARAÇÃO. */
-.aula-demo hr {
-  width: 100%;
-  border: 0;
-  border-top: 2px solid var(--cor-destaque);
-}</textarea>
+/* Para manter texto em uma linha, experimente:
+   white-space: nowrap;
+   Para voltar a quebrar linha:
+   white-space: normal;
+*/</textarea>
 
-      <textarea id="code-js" spellcheck="false" aria-label="Código JavaScript">// Este código roda dentro da página de demonstração.
-const titulo = document.querySelector('#demo-titulo');
-const mensagem = document.querySelector('#demo-mensagem');
+      <textarea id="code-js" spellcheck="false" aria-label="Código JavaScript">// JAVASCRIPT APLICADO AO SITE REAL.
+// Este exemplo destaca os cartões quando o mouse passa sobre eles.
+// A função de limpeza evita duplicar eventos quando você reaplica o código.
 
-if (titulo && mensagem) {
-  titulo.addEventListener('click', () => {
-    mensagem.textContent = 'Você clicou no título! O JavaScript está funcionando.';
+const noticias = document.querySelectorAll('.story');
+
+function destacarNoticia() {
+  this.style.outline = '3px solid #d49b28';
+}
+
+function removerDestaque() {
+  this.style.outline = '';
+}
+
+noticias.forEach((noticia) => {
+  noticia.addEventListener('mouseenter', destacarNoticia);
+  noticia.addEventListener('mouseleave', removerDestaque);
+});
+
+/* O laboratório chama esta função antes de executar uma nova versão do JS. */
+window.__labCleanup = () => {
+  noticias.forEach((noticia) => {
+    noticia.removeEventListener('mouseenter', destacarNoticia);
+    noticia.removeEventListener('mouseleave', removerDestaque);
+    noticia.style.outline = '';
   });
-}</textarea>
+};
 
-      <div class="actions">
-        <button class="action" id="aplicar" type="button">Aplicar código</button>
-        <button class="action secondary" id="restaurar" type="button">Restaurar exemplo</button>
-        <span id="status" role="status">Pronto para editar.</span>
+console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
+
+      <div class="acoes">
+        <button class="acao" id="aplicar" type="button">Aplicar código</button>
+        <button class="acao secundario" id="restaurar" type="button">Restaurar exemplos</button>
+        <label style="display:flex;align-items:center;gap:6px;color:#d9e7ee;font-size:12px">
+          <input id="auto-aplicar" type="checkbox" checked>
+          Aplicar enquanto digita
+        </label>
+        <span id="status" role="status">Carregando o site real...</span>
       </div>
-      <div class="help">Dica: altere propriedades como <b>color</b>, <b>flex-direction</b>, <b>width</b>, <b>border</b>, <b>font-size</b>, <b>text-align</b> e <b>white-space</b>. Depois clique em “Aplicar código”.</div>
+
+      <div class="ajuda">
+        <b>Teste estas propriedades:</b> <code>color</code>, <code>background</code>,
+        <code>flex-direction</code>, <code>width</code>, <code>height</code>,
+        <code>border</code>, <code>font-size</code>, <code>text-align</code>,
+        <code>white-space</code>, <code>grid-template-columns</code> e <code>hr</code>.
+        As alterações são temporárias: não sobrescrevem os arquivos originais.
+      </div>
     </section>
   </main>
 
   <script>
     const preview = document.getElementById('preview');
-    const editors = {
+
+    const editores = {
       html: document.getElementById('code-html'),
       css: document.getElementById('code-css'),
       js: document.getElementById('code-js')
     };
-    const statusText = document.getElementById('status');
-    const initialCode = {
-      html: editors.html.value,
-      css: editors.css.value,
-      js: editors.js.value
+
+    const status = document.getElementById('status');
+    const autoAplicar = document.getElementById('auto-aplicar');
+
+    const exemplosOriginais = {
+      html: editores.html.value,
+      css: editores.css.value,
+      js: editores.js.value
     };
 
-    document.querySelectorAll('.tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((item) => item.classList.remove('active'));
-        Object.values(editors).forEach((editor) => editor.classList.remove('active'));
-        tab.classList.add('active');
-        editors[tab.dataset.tab].classList.add('active');
+    document.querySelectorAll('.aba').forEach((aba) => {
+      aba.addEventListener('click', () => {
+        document.querySelectorAll('.aba').forEach((item) => {
+          item.classList.remove('ativa');
+        });
+
+        Object.values(editores).forEach((editor) => {
+          editor.classList.remove('ativa');
+        });
+
+        aba.classList.add('ativa');
+        editores[aba.dataset.tab].classList.add('ativa');
       });
     });
 
+    function aplicarHtmlNoSite(documento) {
+      const alvoHtml = documento.getElementById('lab-html-target');
+
+      if (!alvoHtml) {
+        throw new Error('Não encontrei #lab-html-target no cabeçalho do site.');
+      }
+
+      alvoHtml.innerHTML = editores.html.value;
+    }
+
+    function aplicarCssNoSite(documento) {
+      let estiloLaboratorio = documento.getElementById('lab-live-style');
+
+      if (!estiloLaboratorio) {
+        estiloLaboratorio = documento.createElement('style');
+        estiloLaboratorio.id = 'lab-live-style';
+        documento.head.appendChild(estiloLaboratorio);
+      }
+
+      estiloLaboratorio.textContent = editores.css.value;
+    }
+
+    function aplicarJsNoSite(documento) {
+      if (typeof documento.defaultView.__labCleanup === 'function') {
+        documento.defaultView.__labCleanup();
+        documento.defaultView.__labCleanup = null;
+      }
+
+      const scriptAntigo = documento.getElementById('lab-live-script');
+      if (scriptAntigo) scriptAntigo.remove();
+
+      const scriptNovo = documento.createElement('script');
+      scriptNovo.id = 'lab-live-script';
+      scriptNovo.textContent = editores.js.value;
+      documento.body.appendChild(scriptNovo);
+    }
+
     function aplicarCodigo() {
       try {
-        const doc = preview.contentDocument;
-        if (!doc) throw new Error('Não foi possível acessar a pré-visualização.');
+        const documento = preview.contentDocument;
 
-        let area = doc.getElementById('lab-demo-area');
-        if (!area) {
-          area = doc.createElement('div');
-          area.id = 'lab-demo-area';
-          const main = doc.querySelector('main');
-          if (!main) throw new Error('A página não possui uma área principal <main>.');
-          main.prepend(area);
+        if (!documento || !documento.querySelector('main')) {
+          throw new Error('O site ainda está carregando. Aguarde um instante.');
         }
 
-        area.innerHTML = editors.html.value;
-        let style = doc.getElementById('lab-live-style');
-        if (!style) {
-          style = doc.createElement('style');
-          style.id = 'lab-live-style';
-          doc.head.appendChild(style);
-        }
-        style.textContent = editors.css.value;
+        aplicarHtmlNoSite(documento);
+        aplicarCssNoSite(documento);
+        aplicarJsNoSite(documento);
 
-        const antigoScript = doc.getElementById('lab-live-script');
-        if (antigoScript) antigoScript.remove();
-        const script = doc.createElement('script');
-        script.id = 'lab-live-script';
-        script.textContent = editors.js.value;
-        doc.body.appendChild(script);
-
-        statusText.textContent = 'Código aplicado na visualização ao vivo.';
+        status.textContent = 'Alterações aplicadas ao site real.';
       } catch (erro) {
-        statusText.textContent = erro.message + ' Abra o projeto por um servidor local (ex.: Live Server).';
+        status.textContent = erro.message +
+          ' Abra o projeto por um servidor local, como o Live Server.';
       }
     }
 
     document.getElementById('aplicar').addEventListener('click', aplicarCodigo);
+
     document.getElementById('restaurar').addEventListener('click', () => {
-      editors.html.value = initialCode.html;
-      editors.css.value = initialCode.css;
-      editors.js.value = initialCode.js;
+      editores.html.value = exemplosOriginais.html;
+      editores.css.value = exemplosOriginais.css;
+      editores.js.value = exemplosOriginais.js;
       aplicarCodigo();
-      statusText.textContent = 'Exemplos originais restaurados.';
+      status.textContent = 'Exemplos restaurados na visualização.';
     });
 
-    preview.addEventListener('load', aplicarCodigo);
+    Object.values(editores).forEach((editor) => {
+      editor.addEventListener('input', () => {
+        if (autoAplicar.checked) aplicarCodigo();
+      });
+    });
+
+    preview.addEventListener('load', () => {
+      status.textContent = 'Site real carregado. Pronto para editar.';
+      aplicarCodigo();
+    });
   </script>
 </body>
 </html>
