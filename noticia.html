@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#f5f1e8" name="theme-color"/>
+  <title>Matéria | ETE NEWS</title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="top">
+    <div class="wrap">
+     <span>
+      JORNAL ESTUDANTIL &bull; ARCOVERDE, PERNAMBUCO
+     </span>
+     <span id="data-hoje">
+     </span>
+    </div>
+   </div>
+   <div class="mast wrap">
+    <small>
+     INFORMA&Ccedil;&Atilde;O &bull; EDUCA&Ccedil;&Atilde;O &bull; COMUNIDADE
+    </small>
+    <h1>
+     E<button class="html-mode-trigger" id="alternar-html" type="button" aria-pressed="false" aria-label="Ativar visualização somente em HTML" title="Alternar visualização HTML">T</button><a href="index.html" target="_blank" rel="noopener noreferrer">E NEWS</a>
+    </h1>
+    <p>
+     VOZES, HIST&Oacute;RIAS E IDEIAS DA ETE ARCOVERDE
+    </p>
+   </div>
+   <div class="wrap double">
+   </div>
+  </header>
+  <!-- [ÁREA 03] MATÉRIA:
+       textos e foto vêm do cadastro js/noticias.js (campos titulo, resumo, imagem e conteudo).
+       Para trocar a foto, altere o campo imagem da notícia correspondente. -->
+  <!-- A matéria selecionada é carregada dinamicamente pelo materia.js. -->
+<main class="wrap" id="conteudo">
+   <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">
+    &larr; Voltar ao jornal
+   </a>
+   <article class="article-page" id="materia">
+   </article>
+  </main>
+  <footer class="wrap">
+   <div>
+    <strong>
+     ETE NEWS
+    </strong>
+    <div>
+     Jornal estudantil &bull; Arcoverde, PE
+    </div>
+   </div>
+   <div>
+    ETE &mdash; Escola T&eacute;cnica Estadual &bull; Arcoverde - PE
+    <br/>
+    Professor: Wellygton Carvalho &bull; Desenvolvimento de Sistemas &bull; M&oacute;dulo
+      2
+    <br/>
+    Desenvolvido por: Ang&eacute;lica &bull; Gabriele &bull; Kayko
+   </div>
+  </footer>
+  <!-- [ÁREA 05] JAVASCRIPT DA PÁGINA DE MATÉRIA -->
+  <script defer="" src="js/noticias.js">
+  </script>
+  <script defer="" src="js/utilidades.js">
+  </script>
+  <script defer="" src="js/materia.js">
+  </script>
+   <script defer src="js/modo-html.js"></script>
+</body>
+</html>

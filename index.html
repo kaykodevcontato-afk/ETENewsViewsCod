@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<!-- HTML: começa a página. lang indica o idioma português. -->
+<html lang="pt-BR">
+  <!-- HEAD: configurações da página. -->
+  <head>
+    <!-- UTF-8 permite mostrar acentos corretamente. -->
+    <meta charset="UTF-8">
+    <!-- Ajusta o site para celulares e computadores. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta
+      name="description"
+      content="ETE NEWS — jornal estudantil da ETE Arcoverde, Pernambuco."
+    >
+    <!-- Título que aparece na aba do navegador. -->
+    <title>ETE NEWS | Jornal Estudantil de Arcoverde</title>
+
+    <!-- Liga o arquivo CSS, que controla as cores e o visual. -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <!-- BODY: tudo que aparece no site fica aqui. -->
+  <body>
+    <!-- Seção do site. -->
+    <!-- HEADER: cabeçalho do site. -->
+    <header>
+      <!-- DIV: bloco usado para organizar os elementos. -->
+      <div class="top">
+        <!-- DIV: organiza o conteúdo do cabeçalho. -->
+        <div class="wrap">
+          <span>JORNAL ESTUDANTIL · ARCOVERDE, PERNAMBUCO</span>
+          <span>EDIÇÃO DIGITAL</span>
+        </div>
+      </div>
+
+      <!-- Área com o nome e a descrição do jornal. -->
+      <div class="mast wrap">
+        <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
+
+        <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
+        <h1>
+          E
+          <!--
+            BOTÃO DISFARÇADO: a letra T alterna entre o site estilizado e o HTML puro.
+            type="button": evita enviar formulários.
+            aria-label: explica a função para leitores de tela.
+            aria-pressed: informa se o CSS está desativado (modo HTML puro).
+          -->
+          <button
+            class="css-toggle"
+            id="alternar-css"
+            type="button"
+            aria-label="Desativar estilos e visualizar HTML puro"
+            aria-pressed="false"
+            title="Alternar visualização HTML/CSS"
+          >T</button>
+          E NEW<a
+            class="lab-secret-link"
+            href="https://kaykodevcontato-afk.github.io/ETENewsViewsCod/laboratorio.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir laboratório HTML do ETE NEWS em nova aba"
+            title="Laboratório ETE NEWS"
+          >S</a>
+        </h1>
+
+        <!-- P: parágrafo de texto. -->
+        <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
+      </div>
+
+      <div class="wrap double"></div>
+
+      <!-- Seção do site. -->
+      <!--
+        TAG <nav>: área de navegação do site.
+        aria-label: nome acessível da navegação para leitores de tela.
+      -->
+      <nav aria-label="Categorias das notícias">
+        <div class="wrap navinner">
+          <!-- Links das categorias do jornal. -->
+          <div class="navlinks" id="categorias">
+          <!-- A: link para abrir uma categoria. -->
+          <a
+            data-cat="Todas"
+            href="index.html?categoria=Todas"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Todas
+          </a>
+          <a
+            data-cat="Escola"
+            href="index.html?categoria=Escola"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escola
+          </a>
+          <a
+            data-cat="Tecnologia"
+            href="index.html?categoria=Tecnologia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tecnologia
+          </a>
+          <a
+            data-cat="Projetos"
+            href="index.html?categoria=Projetos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Projetos
+          </a>
+          <a
+            data-cat="Eventos"
+            href="index.html?categoria=Eventos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Eventos
+          </a>
+          <a
+            data-cat="Games"
+            href="index.html?categoria=Games"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Games
+          </a>
+          </div>
+
+          <!-- FORM: formulário de busca. -->
+          <form class="search" id="busca" role="search">
+            <!-- INPUT: campo onde o visitante digita o que deseja procurar. -->
+            <input
+              type="search"
+              id="termo"
+              placeholder="Buscar notícia..."
+              aria-label="Buscar notícias"
+              autocomplete="off"
+            >
+
+            <!-- BUTTON: botão para fazer a busca. -->
+            <button type="submit" aria-label="Pesquisar">
+              Buscar
+            </button>
+          </form>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Seção do site. -->
+    <!-- MAIN: conteúdo principal do site. -->
+    <main class="wrap" id="conteudo">
+      <!-- Informações da edição do jornal. -->
+      <div class="edition">
+        <span>EDIÇÃO DIGITAL · JORNAL ESTUDANTIL</span>
+        <span>ETE — ESCOLA TÉCNICA ESTADUAL · ARCOVERDE / PE</span>
+      </div>
+
+      <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE -->
+      <!-- DESTAQUE PRINCIPAL: altere a foto e os textos diretamente neste bloco HTML. -->
+      <!-- SECTION: área da notícia em destaque. -->
+      <section
+        class="lead"
+        id="destaque"
+        data-destaque
+        data-categoria="Tecnologia"
+      >
+        <!-- DIV: agrupa os textos da notícia. -->
+        <div class="lead-copy">
+          <!-- SPAN: mostra a categoria da notícia. -->
+          <span class="kicker">DESTAQUE · Tecnologia</span>
+          <!-- H2: título da notícia em destaque. -->
+          <h2>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
+          <p>
+            Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+            provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+            quatro casos, bastou uma credencial válida.
+          </p>
+          <p class="meta">
+            Por Redação ETE NEWS · 13/11/2026
+          </p>
+          <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+            <summary>Leia a matéria completa</summary>
+            <!-- Texto completo da notícia. -->
+            <div class="article-body">
+            <p>
+              A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+              soluções para a comunidade. Este texto é um exemplo de como apresentar
+              projetos desenvolvidos por estudantes.
+            </p>
+            <p>
+              Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+              equipes, fotografias de atividades e informações sobre os resultados
+              alcançados.
+            </p>
+            <p>
+              Substitua estes parágrafos por informações conferidas com as fontes e
+              autorizadas para publicação.
+            </p>
+            </div>
+          </details>
+        </div>
+
+        <!-- IMG: mostra a foto. Altere o endereço em src para trocar a imagem. -->
+        <img
+          class="lead-image"
+          src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+          alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+          title="Esta é uma imagem do ETE NEWS."
+          loading="eager"
+        >
+      </section>
+
+      <!-- ÁREA 03B — LISTA DE NOTÍCIAS -->
+      <!-- Título da lista de notícias. -->
+      <div class="sectionhead">
+        <h2 id="titulo-noticias">Últimas notícias</h2>
+        <span id="contador">5 matéria(s)</span>
+      </div>
+
+      <!-- SECTION: área onde aparecem as notícias. -->
+      <section
+        class="newsgrid"
+        id="noticias"
+        aria-live="polite"
+        aria-label="Lista de notícias"
+      >
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!-- ARTICLE: bloco de uma notícia. -->
+        <article
+          class="story"
+          id="noticia-projetos-tecnologia"
+          data-noticia
+          data-categoria="Tecnologia"
+        >
+          <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+            alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+            loading="lazy"
+          title="Esta é uma imagem do ETE NEWS."
+        >
+
+          <!-- DIV: reúne as informações da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Tecnologia</span>
+            <h3>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
+            <p>
+              Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+              provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+              quatro casos, bastou uma credencial válida.
+            </p>
+
+            <p class="meta">
+              13/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- Texto completo da notícia. -->
+            <div class="article-body">
+              <!-- P: parágrafo da notícia. -->
+              <p>
+                A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+                soluções para a comunidade. Este texto é um exemplo de como apresentar
+                projetos desenvolvidos por estudantes.
+              </p>
+              <p>
+                Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+                equipes, fotografias de atividades e informações sobre os resultados
+                alcançados.
+              </p>
+              <p>
+                Substitua estes parágrafos por informações conferidas com as fontes e
+                autorizadas para publicação.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!-- ARTICLE: bloco de uma notícia. -->
+        <article
+          class="story"
+          id="noticia-tempestade-solar"
+          data-noticia
+          data-categoria="Eventos"
+        >
+          <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
+            alt="Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA"
+            loading="lazy"
+          title="Esta é uma imagem do ETE NEWS."
+        >
+
+          <!-- DIV: reúne as informações da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Eventos</span>
+            <h3>Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA</h3>
+            <p>
+              Pico vem de um buraco no Sol e cai das 18h às 21h de quinta e da 0h às 3h de
+              sexta. Ligação e 4G não passam pela camada que ela agita, e aurora fica longe
+              do Brasil.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- Texto completo da notícia. -->
+            <div class="article-body">
+              <p>
+                A tempestade solar que virou manchete prometendo afetar celulares neste fim de
+                semana é uma G1, o nível mais fraco da escala de 1 a 5 da NOAA, a agência do
+                governo americano que prevê o clima espacial. O pico previsto cai na noite
+                desta quinta (26) e na madrugada de sexta (27), antes do sábado.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!-- ARTICLE: bloco de uma notícia. -->
+        <article
+          class="story"
+          id="noticia-alemanha-vai-testar"
+          data-noticia
+          data-categoria="Projetos"
+        >
+          <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
+            alt="Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige"
+            loading="lazy"
+          title="Esta é uma imagem do ETE NEWS."
+        >
+
+          <!-- DIV: reúne as informações da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Projetos</span>
+            <h3>Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige</h3>
+            <p>
+              O Ferdinand-Braun-Institut e a PTB, o equivalente alemão do Inmetro, recebem €
+              2,6 milhões para criar o método que aprova os diodos de cada usina e propor
+              uma norma mundial.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- Texto completo da notícia. -->
+            <div class="article-body">
+              <p>
+                Uma usina de fusão nuclear a laser vai precisar de cerca de 100 milhões de
+                barras de diodo laser, e a Alemanha começou a montar o teste que vai dizer
+                quais delas servem. O projeto se chama ATLase e começou em 1º de outubro de
+                2026.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!-- ARTICLE: bloco de uma notícia. -->
+        <article
+          class="story"
+          id="noticia-rob-humanoide"
+          data-noticia
+          data-categoria="Escola"
+        >
+          <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
+            alt="Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um projeto para escolas professor robô."
+            loading="lazy"
+          title="Esta é uma imagem do ETE NEWS."
+        >
+
+          <!-- DIV: reúne as informações da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Escola</span>
+            <h3>
+              Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um
+              projeto para escolas professor robô.
+            </h3>
+            <p>
+              A montadora chinesa põe o IRON para treinar como vendedor nas próprias lojas
+              no começo de 2027, promete dezenas de milhares de unidades no ano e ainda não
+              deu o número do preço.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- Texto completo da notícia. -->
+            <div class="article-body">
+              <p>
+                O robô humanoide da Xpeng, o IRON, vai custar mais ou menos o mesmo que um
+                carro elétrico quando chegar ao público, no segundo trimestre de 2027. A
+                montadora chinesa já marcou produção, treino e lançamento. Só o preço ficou
+                sem número.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!-- ARTICLE: bloco de uma notícia. -->
+        <article
+          class="story"
+          id="noticia-the-sims-4"
+          data-noticia
+          data-categoria="Games"
+        >
+          <!-- IMG: foto da notícia. Altere src para colocar outra imagem. -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
+            alt="The Sims 4 dá pacotes grátis de criadores até 14 de janeiro"
+            loading="lazy"
+          title="Esta é uma imagem do ETE NEWS."
+        >
+
+          <!-- DIV: reúne as informações da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Games</span>
+            <h3>The Sims 4 dá pacotes grátis de criadores até 14 de janeiro</h3>
+            <p>
+              O Rock &amp; Carry, de Bostyny, abre a temporada a 0 Moola no Marketplace. A
+              EA promete oito semanas, e a lista da Polygon soma 13 pacotes, às segundas e
+              quintas.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!-- DETAILS: permite abrir e fechar o texto completo. -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- Texto completo da notícia. -->
+            <div class="article-body">
+              <p>
+                A EA começou nesta quinta (26) a liberar, um de cada vez, pacotes grátis do
+                The Sims 4 feitos por criadores da comunidade, e a temporada vai de 26 de
+                novembro a 14 de janeiro. O primeiro, Rock &amp; Carry, já sai a 0 Moola no
+                Marketplace, a loja que fica dentro do jogo.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- TAG <p>: mensagem exibida quando a busca não encontra notícias.
+             hidden: mantém o aviso oculto até o JavaScript precisar mostrá-lo. -->
+        <p class="empty" id="mensagem-vazia" hidden>
+          Nenhuma notícia encontrada. Experimente outro termo.
+        </p>
+      </section>
+
+      <!-- Seção do site. -->
+      <!-- TAG <section>: seção "Sobre" com informações do projeto e da equipe. -->
+      <section class="about" id="sobre">
+        <div>
+          <h2>Sobre o ETE NEWS</h2>
+
+          <p>
+            O ETE NEWS é um trabalho escolar desenvolvido para divulgar
+            notícias, talentos e iniciativas da comunidade escolar em
+            Arcoverde, Pernambuco.
+          </p>
+
+          <!-- TAG <div class="school-info">: agrupa os dados da escola e do trabalho. -->
+          <div class="school-info">
+            <p class="school-title">
+              ETE — Escola Técnica Estadual · Arcoverde - PE
+            </p>
+
+            <!-- TAG <strong>: destaca um texto com importância semântica (negrito). -->
+            <p><strong>Professor:</strong> Wellygton Carvalho</p>
+            <p><strong>Curso:</strong> Desenvolvimento de Sistemas</p>
+            <p><strong>Módulo:</strong> 2</p>
+            <p><strong>Desenvolvido por:</strong> Angélica, Gabriele e Kayko</p>
+          </div>
+        </div>
+
+        <!-- TAG <aside>: conteúdo complementar, neste caso a nota editorial. -->
+        <aside>
+          <strong>Nota editorial</strong>
+          <p>
+            Site de demonstração. Confira as informações e as fontes
+            antes de publicar notícias reais.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Seção do site. -->
+    <!-- TAG <footer>: rodapé com créditos e informações finais do site. -->
+    <footer class="wrap">
+      <div>
+        <strong>ETE NEWS</strong>
+        <div>Jornal estudantil · Arcoverde, PE</div>
+      </div>
+
+      <div>
+        Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+        <!-- TAG <br>: quebra a linha sem iniciar um novo parágrafo. -->
+        <br>
+        Desenvolvido por: Angélica · Gabriele · Kayko
+      </div>
+    </footer>
+
+    <!-- Seção do site. -->
+    <!--
+      TAG <script>: conecta o arquivo JavaScript que controla as interações.
+      src: caminho do arquivo JavaScript.
+      defer: executa o script depois que o HTML for interpretado.
+    -->
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
