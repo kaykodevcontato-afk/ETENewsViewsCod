@@ -195,83 +195,10 @@
       </div>
 
       <div class="nota-editor">
-        O HTML agora edita várias partes reais do site: título, subtítulo, destaque, notícias,
-        imagem, rodapé e créditos. Use os blocos template e seus seletores.
+        Aqui aparece o arquivo <strong>index.html completo</strong>. Edite qualquer parte da página e clique em Aplicar código para atualizar a visualização.
       </div>
 
-      <textarea id="code-html" class="ativa" spellcheck="false" aria-label="Código HTML"><!--
-COMO EDITAR O SITE REAL:
-Cada <template> aponta para uma parte real do ETE NEWS.
-Altere o conteúdo entre as tags e clique em Aplicar código.
-
-data-target = seletor do elemento que será alterado.
-data-attribute = atributo HTML que será alterado (src, alt, href etc.).
-Sem data-attribute, o conteúdo interno do elemento é substituído.
--->
-
-<!-- 1. Texto pequeno acima do título do jornal -->
-<template data-target="#lab-brand-tag">
-  INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE
-</template>
-
-<!-- 2. Subtítulo abaixo do nome ETE NEWS -->
-<template data-target="#lab-html-target">
-  <strong>VOZES, HISTÓRIAS E IDEIAS</strong>
-  <span> — ETE ARCOVERDE</span>
-</template>
-
-<!-- 3. Categoria do destaque -->
-<template data-target="#lab-lead-category">
-  DESTAQUE · Tecnologia
-</template>
-
-<!-- 4. Título da notícia em destaque -->
-<template data-target="#lab-lead-title">
-  Novo título da notícia em destaque
-</template>
-
-<!-- 5. Resumo da notícia em destaque -->
-<template data-target="#lab-lead-summary">
-  Escreva aqui um novo resumo para a matéria principal.
-  Use <strong>negrito</strong> ou <em>itálico</em> se desejar.
-</template>
-
-<!-- 6. Título da área de notícias -->
-<template data-target="#titulo-noticias">
-  Últimas notícias da ETE
-</template>
-
-<!-- 7. Título do primeiro cartão de notícia -->
-<template data-target="#lab-news-title-1">
-  Novo título para o primeiro cartão
-</template>
-
-<!-- 8. Resumo do primeiro cartão -->
-<template data-target="#lab-news-summary-1">
-  Altere o resumo desta notícia para testar a edição de conteúdo.
-</template>
-
-<!-- 9. Texto do rodapé -->
-<template data-target="#lab-footer-school">
-  Jornal estudantil · Arcoverde, Pernambuco
-</template>
-
-<!-- 10. Créditos do projeto -->
-<template data-target="#lab-footer-credits">
-  Professor: Wellygton Carvalho · Desenvolvimento de Sistemas
-  <br>
-  Desenvolvido por: Equipe ETE NEWS
-</template>
-
-<!-- 11. Alterar a descrição (alt) da imagem de destaque -->
-<template data-target="#lab-lead-image" data-attribute="alt">
-  Fotografia principal da notícia em destaque
-</template>
-
-<!-- 12. Alterar o endereço da imagem de destaque (src) -->
-<template data-target="#lab-lead-image" data-attribute="src">
-  https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80
-</template></textarea>
+      <textarea id="code-html" class="ativa" spellcheck="false" aria-label="Código HTML completo" placeholder="Carregando o arquivo index.html completo..."></textarea>
 
       <textarea id="code-css" spellcheck="false" aria-label="Código CSS">/*
 CSS DO SITE REAL
@@ -390,7 +317,7 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
       </div>
 
       <div class="ajuda">
-        <b>HTML:</b> altere os blocos <code>template</code> e use <code>data-target</code> para escolher o elemento. <code>data-attribute</code> permite mudar <code>src</code>, <code>alt</code> e outros atributos. <br><b>CSS:</b> teste estas propriedades: <code>color</code>, <code>background</code>,
+        <b>HTML:</b> edite diretamente qualquer tag, texto, imagem, seção ou atributo do documento completo. <br><b>CSS:</b> teste estas propriedades: <code>color</code>, <code>background</code>,
         <code>flex-direction</code>, <code>width</code>, <code>height</code>,
         <code>border</code>, <code>font-size</code>, <code>text-align</code>,
         <code>white-space</code>, <code>grid-template-columns</code> e <code>hr</code>.
@@ -412,10 +339,11 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
     const autoAplicar = document.getElementById('auto-aplicar');
 
     const exemplosOriginais = {
-      html: editores.html.value,
+      html: '',
       css: editores.css.value,
       js: editores.js.value
     };
+    let htmlInicializado = false;
 
     document.querySelectorAll('.aba').forEach((aba) => {
       aba.addEventListener('click', () => {
@@ -433,40 +361,12 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
     });
 
     function aplicarHtmlNoSite(documento) {
-      /*
-        O editor HTML usa blocos <template>.
-        Cada template indica qual elemento real do site será alterado.
-        data-target recebe um seletor CSS (por exemplo: #lab-lead-title).
-        data-attribute permite alterar atributos como src, alt ou href.
-      */
-      const areaTemporaria = documento.createElement('div');
-      areaTemporaria.innerHTML = editores.html.value;
-
-      const modelos = areaTemporaria.querySelectorAll('template[data-target]');
-
-      if (modelos.length === 0) {
-        throw new Error(
-          'Adicione pelo menos um <template data-target="#id"> no editor HTML.'
-        );
-      }
-
-      modelos.forEach((modelo) => {
-        const seletor = modelo.dataset.target;
-        const alvo = documento.querySelector(seletor);
-
-        if (!alvo) {
-          console.warn('Alvo HTML não encontrado:', seletor);
-          return;
-        }
-
-        const atributo = modelo.dataset.attribute;
-
-        if (atributo) {
-          alvo.setAttribute(atributo, modelo.content.textContent.trim());
-        } else {
-          alvo.innerHTML = modelo.innerHTML.trim();
-        }
-      });
+      // Substitui o documento inteiro pelo HTML editado no campo.
+      // Como a escrita ocorre no documento do iframe, os caminhos relativos
+      // de css/style.css, js/app.js e das imagens continuam funcionando.
+      documento.open();
+      documento.write(editores.html.value);
+      documento.close();
     }
 
     function aplicarCssNoSite(documento) {
@@ -498,17 +398,20 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
 
     function aplicarCodigo() {
       try {
-        const documento = preview.contentDocument;
+        if (!htmlInicializado || !editores.html.value.trim()) {
+          throw new Error('Aguarde o carregamento do HTML completo.');
+        }
 
-        if (!documento || !documento.querySelector('main')) {
-          throw new Error('O site ainda está carregando. Aguarde um instante.');
+        let documento = preview.contentDocument;
+        if (!documento) {
+          throw new Error('Não foi possível acessar a visualização do site.');
         }
 
         aplicarHtmlNoSite(documento);
+        documento = preview.contentDocument;
         aplicarCssNoSite(documento);
         aplicarJsNoSite(documento);
-
-        status.textContent = 'Alterações aplicadas ao site real.';
+        status.textContent = 'HTML completo, CSS e JS aplicados à visualização.';
       } catch (erro) {
         status.textContent = erro.message +
           ' Abra o projeto por um servidor local, como o Live Server.';
@@ -531,9 +434,21 @@ console.log('Experimento JavaScript aplicado ao ETE NEWS.');</textarea>
       });
     });
 
-    preview.addEventListener('load', () => {
-      status.textContent = 'Site real carregado. Pronto para editar.';
-      aplicarCodigo();
+    preview.addEventListener('load', async () => {
+      // Carrega o conteúdo real do index.html para dentro do editor uma única vez.
+      if (htmlInicializado) return;
+      try {
+        const resposta = await fetch('index.html');
+        if (!resposta.ok) throw new Error('Não foi possível abrir index.html.');
+        const htmlCompleto = await resposta.text();
+        editores.html.value = htmlCompleto;
+        exemplosOriginais.html = htmlCompleto;
+        htmlInicializado = true;
+        status.textContent = 'HTML completo carregado. Pronto para editar.';
+        aplicarCodigo();
+      } catch (erro) {
+        status.textContent = erro.message + ' Execute o projeto com Live Server.';
+      }
     });
   </script>
 </body>
