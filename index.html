@@ -1,152 +1,690 @@
 <!DOCTYPE html>
+<!-- TAG <html>: elemento raiz; lang informa o idioma principal do documento. -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101d36" />
-  <meta name="description" content="Dra. Estela de Oliveira — Advocacia e Assessoria Jurídica. Atuação em Direito da Saúde, com atendimento estratégico e humanizado." />
-  <title>Dra. Estela de Oliveira | Direito da Saúde</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="topline"><div class="container topline-inner"><span>Advocacia e Assessoria Jurídica</span><span>OAB/MG 208.610</span></div></div>
-  <header class="header" id="inicio">
-    <div class="container nav-wrap">
-      <a class="brand" href="#inicio" aria-label="Dra. Estela de Oliveira - início">
-        <img src="assets/logo-estela.webp" alt="Logotipo dourado Estela de Oliveira" />
-        <span><strong>ESTELA DE OLIVEIRA</strong><small>ADVOCACIA E ASSESSORIA JURÍDICA</small></span>
-      </a>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#inicio">Início</a><a href="#sobre">A advogada</a><a href="#atuacao">Áreas de atuação</a><a href="#agendamento">Agendamento</a><a href="#contato">Contato</a>
-        <a class="nav-cta" href="https://wa.me/5535999834316?text=Ol%C3%A1%2C%20Dra.%20Estela!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar atendimento <span>↗</span></a>
-      </nav>
-    </div>
-  </header>
+  <!-- TAG <head>: guarda configurações, título, metadados e links de arquivos. -->
+  <head>
+    <!-- TAG <meta>: fornece informações técnicas ao navegador.
+         charset: define a codificação de caracteres para exibir acentos corretamente. -->
+    <meta charset="UTF-8">
+    <!-- meta viewport: ajusta a largura da página à tela de celulares e tablets. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta
+      name="description"
+      content="ETE NEWS — jornal estudantil da ETE Arcoverde, Pernambuco."
+    >
+    <!-- TAG <title>: texto que aparece na aba do navegador. -->
+    <title>ETE NEWS | Jornal Estudantil de Arcoverde</title>
 
-  <main>
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span></span> DIREITO DA SAÚDE</div>
-          <h1>O acesso à saúde é um direito. <em>Faça valer o seu.</em></h1>
-          <p class="hero-lead">Atuação jurídica dedicada a pacientes e familiares que precisam buscar, pela Justiça, acesso a tratamentos de saúde.</p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="https://wa.me/5535999834316?text=Ol%C3%A1%2C%20Dra.%20Estela!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agende pelo WhatsApp <span>↗</span></a>
-            <a class="text-link" href="#atuacao">Conheça as áreas de atuação <span>↓</span></a>
+    <!-- CSS: todas as cores, fontes, tamanhos e layouts são definidos aqui. -->
+    <!-- TAG <link>: conecta um arquivo externo.
+         rel="stylesheet": informa que o arquivo conectado é uma folha CSS.
+         href: caminho do arquivo CSS. -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <!-- TAG <body>: contém tudo o que pode aparecer na página. -->
+  <body>
+    <!-- =========================================================
+         ÁREA 01 — CABEÇALHO E IDENTIDADE DO JORNAL
+         Edite o nome, subtítulo e identificação diretamente aqui.
+    ========================================================== -->
+    <!-- TAG <header>: agrupa o cabeçalho do site, como identificação e menu. -->
+    <header>
+      <!-- TAG <div class="top">: cria um bloco/contêiner para organizar o topo. -->
+      <div class="top">
+        <!-- TAG <div class="wrap">: limita a largura e centraliza o conteúdo. -->
+        <div class="wrap">
+          <span>JORNAL ESTUDANTIL · ARCOVERDE, PERNAMBUCO</span>
+          <span>EDIÇÃO DIGITAL</span>
+        </div>
+      </div>
+
+      <!-- TAG <div>: agrupa logotipo, subtítulo e identificação do jornal. -->
+      <!-- TAG <div class="mast">: área central da marca, título e subtítulo. -->
+      <div class="mast wrap">
+        <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
+
+        <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
+        <h1>
+          E
+          <!--
+            BOTÃO DISFARÇADO: a letra T alterna entre o site estilizado e o HTML puro.
+            type="button": evita enviar formulários.
+            aria-label: explica a função para leitores de tela.
+            aria-pressed: informa se o CSS está desativado (modo HTML puro).
+          -->
+          <button
+            class="css-toggle"
+            id="alternar-css"
+            type="button"
+            aria-label="Desativar estilos e visualizar HTML puro"
+            aria-pressed="false"
+            title="Alternar visualização HTML/CSS"
+          >T</button>
+          E NEW
+          <!--
+            BOTÃO DISFARÇADO: a letra S abre o laboratório de código em outra aba.
+            target="_blank": abre a página do laboratório em uma nova aba.
+            rel="noopener": isola a nova aba da página que a abriu.
+          -->
+          <a
+            class="lab-toggle"
+            href="laboratorio.html"
+            target="_blank"
+            rel="noopener"
+            aria-label="Abrir laboratório de código ao vivo"
+            title="Abrir laboratório de código ao vivo"
+          >S</a>
+        </h1>
+
+        <!-- TAG <p>: parágrafo de texto. -->
+        <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
+      </div>
+
+      <div class="wrap double"></div>
+
+      <!-- =======================================================
+           ÁREA 02 — MENU E BUSCA
+           Os links abrem em nova aba. O JavaScript apenas filtra.
+      ======================================================== -->
+      <!--
+        TAG <nav>: área de navegação do site.
+        aria-label: nome acessível da navegação para leitores de tela.
+      -->
+      <nav aria-label="Categorias das notícias">
+        <div class="wrap navinner">
+          <!-- TAG <div>: agrupa os links do menu.
+               class: conecta o grupo às regras visuais do CSS.
+               id: identificador único usado pelo CSS ou JavaScript. -->
+          <div class="navlinks" id="categorias">
+          <!--
+            TAG <a>: cria um link clicável.
+            href: endereço que será aberto.
+            target="_blank": abre o link em uma nova aba.
+            rel="noopener noreferrer": proteção ao abrir nova aba.
+            data-cat: informa ao JavaScript qual categoria este link representa.
+          -->
+          <a
+            data-cat="Todas"
+            href="index.html?categoria=Todas"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Todas
+          </a>
+          <a
+            data-cat="Escola"
+            href="index.html?categoria=Escola"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escola
+          </a>
+          <a
+            data-cat="Tecnologia"
+            href="index.html?categoria=Tecnologia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tecnologia
+          </a>
+          <a
+            data-cat="Projetos"
+            href="index.html?categoria=Projetos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Projetos
+          </a>
+          <a
+            data-cat="Eventos"
+            href="index.html?categoria=Eventos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Eventos
+          </a>
+          <a
+            data-cat="Games"
+            href="index.html?categoria=Games"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Games
+          </a>
           </div>
-          <div class="hero-proof"><span class="proof-mark">✦</span><span><strong>Atendimento estratégico e humanizado</strong><small>Experiência em demandas relacionadas ao Direito da Saúde</small></span></div>
+
+          <!--
+            TAG <form>: agrupa os controles de pesquisa.
+            class: aplica o estilo visual definido no CSS.
+            id: identifica este formulário para o JavaScript.
+            role="search": informa que o formulário é uma área de pesquisa.
+          -->
+          <form class="search" id="busca" role="search">
+            <!--
+              TAG <input>: campo onde o visitante digita a pesquisa.
+              type="search": define um campo próprio para pesquisa.
+              id: identificador usado pelo JavaScript.
+              placeholder: texto de orientação exibido antes da digitação.
+              aria-label: descrição acessível para leitores de tela.
+              autocomplete: controla sugestões automáticas do navegador.
+            -->
+            <input
+              type="search"
+              id="termo"
+              placeholder="Buscar notícia..."
+              aria-label="Buscar notícias"
+              autocomplete="off"
+            >
+
+            <!--
+              TAG <button>: botão que envia/aciona a pesquisa.
+              type="submit": indica que o botão envia o formulário.
+              aria-label: nome acessível do botão.
+            -->
+            <button type="submit" aria-label="Pesquisar">
+              Buscar
+            </button>
+          </form>
         </div>
-        <div class="hero-visual">
-          <div class="portrait-frame"><img src="assets/dra-estela.webp" alt="Dra. Estela de Oliveira, advogada" /></div>
-          <div class="portrait-caption"><span class="caption-line"></span><div><strong>Dra. Estela de Oliveira</strong><small>Advogada · OAB/MG 208.610</small></div></div>
-          <div class="seal"><span>OAB</span><strong>MG</strong><small>208.610</small></div>
-        </div>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         ÁREA 03 — CONTEÚDO PRINCIPAL
+         As notícias, textos e fotos são editados neste próprio HTML.
+    ========================================================== -->
+    <!--
+      TAG <main>: conteúdo principal da página.
+      class: aplica o estilo e o alinhamento do CSS.
+      id: ponto de referência para links e navegação interna.
+    -->
+    <main class="wrap" id="conteudo">
+      <!-- TAG <div class="edition">: faixa de identificação da edição e da escola. -->
+      <div class="edition">
+        <span>EDIÇÃO DIGITAL · JORNAL ESTUDANTIL</span>
+        <span>ETE — ESCOLA TÉCNICA ESTADUAL · ARCOVERDE / PE</span>
       </div>
-      <div class="hero-bottom container"><span>COMPROMISSO COM SEUS DIREITOS</span><span class="gold-rule"></span><span>ESCUTA · ESTRATÉGIA · ATUAÇÃO</span></div>
-    </section>
 
-    <section class="intro section-pad" id="sobre">
-      <div class="container intro-grid">
-        <div class="section-kicker"><span>01</span><i></i> SOBRE A ADVOGADA</div>
-        <div class="intro-content">
-          <h2>Uma atuação jurídica que começa com <em>escuta e acolhimento.</em></h2>
-          <p>Sou <strong>Dra. Estela de Oliveira</strong>, advogada inscrita na OAB/MG 208.610 e especialista em Direito da Saúde. Desde 2021, atuo auxiliando pacientes e familiares a buscar, pela Justiça, o acesso a cirurgias, exames, medicamentos de alto custo, terapias e tratamentos negados por planos de saúde ou pelo SUS.</p>
-          <p>São mais de 4 anos de experiência, com atendimento estratégico e humanizado, considerando a urgência, a realidade e as necessidades de cada pessoa.</p>
-          <a class="underlined-link" href="https://wa.me/5535999834316?text=Ol%C3%A1%2C%20Dra.%20Estela!%20Gostaria%20de%20conversar%20sobre%20meu%20caso." target="_blank" rel="noopener">Converse sobre seu caso <span>↗</span></a>
+      <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE -->
+      <!-- DESTAQUE PRINCIPAL: altere a foto e os textos diretamente neste bloco HTML. -->
+      <!--
+        TAG <section>: seção temática do conteúdo.
+        class="lead": estilo visual de notícia em destaque.
+        id="destaque": identificador desta seção.
+        data-destaque: marcador lido pelo JavaScript para filtrar o destaque.
+        data-categoria: categoria usada pelo filtro.
+      -->
+      <section
+        class="lead"
+        id="destaque"
+        data-destaque
+        data-categoria="Tecnologia"
+      >
+        <!-- TAG <div>: contêiner que agrupa os textos do destaque. -->
+        <div class="lead-copy">
+          <!-- TAG <span>: marca um trecho pequeno de texto sem criar um bloco novo.
+               class="kicker": aplica o estilo de rótulo/categoria. -->
+          <span class="kicker">DESTAQUE · Tecnologia</span>
+          <!-- TAG <h2>: título de segundo nível, usado no destaque e nas seções. -->
+          <h2>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
+          <p>
+            Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+            provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+            quatro casos, bastou uma credencial válida.
+          </p>
+          <p class="meta">
+            Por Redação ETE NEWS · 13/11/2026
+          </p>
+          <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+            <summary>Leia a matéria completa</summary>
+            <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+            <p>
+              A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+              soluções para a comunidade. Este texto é um exemplo de como apresentar
+              projetos desenvolvidos por estudantes.
+            </p>
+            <p>
+              Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+              equipes, fotografias de atividades e informações sobre os resultados
+              alcançados.
+            </p>
+            <p>
+              Substitua estes parágrafos por informações conferidas com as fontes e
+              autorizadas para publicação.
+            </p>
+            </div>
+          </details>
         </div>
-        <div class="intro-note"><span class="quote-mark">“</span><p>Informação, orientação e atuação jurídica para ajudar você a buscar o cuidado de saúde de que precisa.</p><span class="note-line"></span></div>
+
+        <!--
+          TAG <img>: exibe a fotografia do destaque.
+          src: endereço da imagem; troque este valor para substituir a foto.
+          alt: descrição da imagem para acessibilidade.
+          loading="eager": solicita carregamento imediato da imagem principal.
+          class: conecta a imagem às regras visuais do CSS.
+        -->
+        <img
+          class="lead-image"
+          src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+          alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+          loading="eager"
+        >
+      </section>
+
+      <!-- ÁREA 03B — LISTA DE NOTÍCIAS -->
+      <!-- TAG <div class="sectionhead">: agrupa o título da lista e o contador. -->
+      <div class="sectionhead">
+        <h2 id="titulo-noticias">Últimas notícias</h2>
+        <span id="contador">5 matéria(s)</span>
       </div>
-    </section>
 
-    <section class="services section-pad" id="atuacao">
-      <div class="container">
-        <div class="section-kicker light"><span>02</span><i></i> COMO POSSO AJUDAR</div>
-        <div class="services-heading"><h2>Áreas de <em>atuação</em></h2><p>Atuação em demandas relacionadas ao acesso a procedimentos, tratamentos e cuidados de saúde.</p></div>
-        <div class="service-grid">
-          <article class="service-card"><span class="service-number">01</span><div class="service-icon">✧</div><h3>Cirurgias reparadoras e pós-bariátricas</h3><p>Orientação jurídica em casos de negativa de cobertura de cirurgias reparadoras e procedimentos pós-bariátricos.</p><span class="card-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">02</span><div class="service-icon">⌁</div><h3>Negativa de cobertura por planos de saúde</h3><p>Atuação diante de recusas de cobertura de procedimentos, exames e tratamentos indicados.</p><span class="card-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">03</span><div class="service-icon">＋</div><h3>Medicamentos de alto custo</h3><p>Demandas para buscar o fornecimento de medicamentos necessários ao tratamento de saúde.</p><span class="card-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">04</span><div class="service-icon">◇</div><h3>Exames, terapias e procedimentos fora do rol da ANS</h3><p>Análise de negativas relacionadas a exames, terapias e procedimentos prescritos.</p><span class="card-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">05</span><div class="service-icon">↺</div><h3>Reembolso de despesas médicas</h3><p>Orientação em situações que envolvem pedidos de reembolso de despesas médicas.</p><span class="card-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">06</span><div class="service-icon">⌂</div><h3>Home care e internações</h3><p>Atuação em demandas envolvendo assistência domiciliar, internações e continuidade do cuidado.</p><span class="card-arrow">↗</span></article>
-        </div>
-      </div>
-    </section>
+      <!--
+        TAG <section>: agrupa a lista de notícias.
+        id: identificador da lista.
+        aria-live: avisa leitores de tela quando os resultados mudarem.
+        aria-label: descreve a finalidade desta seção.
+      -->
+      <section
+        class="newsgrid"
+        id="noticias"
+        aria-live="polite"
+        aria-label="Lista de notícias"
+      >
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
+        <article
+          class="story"
+          id="noticia-projetos-tecnologia"
+          data-noticia
+          data-categoria="Tecnologia"
+        >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+            alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+            loading="lazy"
+          >
 
-    <section class="approach section-pad">
-      <div class="container approach-grid">
-        <div><div class="section-kicker"><span>03</span><i></i> NOSSO COMPROMISSO</div><h2>Cada caso merece atenção <em>individualizada.</em></h2></div>
-        <div class="approach-items">
-          <div class="approach-item"><span>01</span><div><h3>Escuta atenta</h3><p>Compreender a situação, as necessidades e o contexto de cada paciente e família.</p></div></div>
-          <div class="approach-item"><span>02</span><div><h3>Análise estratégica</h3><p>Avaliar documentos e informações para identificar os caminhos jurídicos possíveis.</p></div></div>
-          <div class="approach-item"><span>03</span><div><h3>Atendimento humanizado</h3><p>Comunicação clara e acompanhamento respeitoso ao longo da demanda.</p></div></div>
-        </div>
-      </div>
-    </section>
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Tecnologia</span>
+            <h3>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
+            <p>
+              Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+              provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+              quatro casos, bastou uma credencial válida.
+            </p>
 
+            <p class="meta">
+              13/11/2026 · Redação ETE NEWS
+            </p>
 
-    <section class="booking section-pad" id="agendamento">
-      <div class="container booking-layout">
-        <div class="booking-intro">
-          <div class="section-kicker"><span>04</span><i></i> AGENDAMENTO</div>
-          <h2>Vamos conversar sobre <em>seu atendimento?</em></h2>
-          <p>Preencha os dados abaixo para enviar uma solicitação de agendamento diretamente pelo WhatsApp.</p>
-          <div class="booking-note"><span>✦</span><p>O envio é uma solicitação de preferência. A data e o horário serão confirmados após o contato.</p></div>
-        </div>
-        <form class="booking-form" id="bookingForm">
-          <div class="form-field"><label for="bookingName">Nome</label><input id="bookingName" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required /></div>
-          <div class="form-field"><label for="bookingDate">Data de preferência</label><div class="date-input-wrap" id="datePicker">
-              <input id="bookingDateDisplay" type="text" placeholder="dd/mm/aaaa" readonly aria-label="Data de preferência" aria-haspopup="dialog" aria-expanded="false" required />
-              <input id="bookingDate" name="data" type="hidden" required />
-              <button class="calendar-trigger" type="button" aria-label="Abrir calendário" aria-haspopup="dialog" aria-expanded="false">
-                <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17M8 12.5h2M14 12.5h2M8 16h2M14 16h2"/></svg>
-              </button>
-              <div class="calendar-popover" id="calendarPopover" role="dialog" aria-label="Selecionar data" hidden>
-                <div class="calendar-head">
-                  <span class="calendar-month-label" id="calendarMonthLabel"></span>
-                  <div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="Mês anterior">‹</button><button type="button" id="calendarNext" aria-label="Próximo mês">›</button></div>
-                </div>
-                <div class="calendar-weekdays" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
-                <div class="calendar-days" id="calendarDays"></div>
-                <div class="calendar-foot"><button type="button" id="calendarClear">Limpar</button><button type="button" id="calendarToday">Hoje</button></div>
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <!-- TAG <p>: cada parágrafo organiza um trecho do texto da matéria. -->
+              <p>
+                A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+                soluções para a comunidade. Este texto é um exemplo de como apresentar
+                projetos desenvolvidos por estudantes.
+              </p>
+              <p>
+                Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+                equipes, fotografias de atividades e informações sobre os resultados
+                alcançados.
+              </p>
+              <p>
+                Substitua estes parágrafos por informações conferidas com as fontes e
+                autorizadas para publicação.
+              </p>
               </div>
-            </div></div>
-          <div class="form-field"><label for="bookingPeriod">Período</label><select id="bookingPeriod" name="periodo" required><option value="">Selecione</option><option>Manhã</option><option>Tarde</option></select></div>
-          <div class="form-field"><label for="bookingSubject">Assunto (opcional)</label><select id="bookingSubject" name="assunto"><option value="Prefiro informar durante o atendimento">Prefiro informar durante o atendimento</option><option>Cirurgias reparadoras e pós-bariátricas</option><option>Negativa de cobertura por plano de saúde</option><option>Medicamentos de alto custo</option><option>Exames, terapias e procedimentos fora do rol da ANS</option><option>Reembolso de despesas médicas</option><option>Home care e internações</option><option>Demanda relacionada ao SUS</option><option>Outro assunto</option></select></div>
-          <button class="booking-submit" type="submit">Enviar solicitação pelo WhatsApp <span>↗</span></button>
-          <p class="form-privacy">Seus dados serão usados apenas para dar continuidade ao contato solicitado.</p>
-        </form>
-      </div>
-    </section>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
+        <article
+          class="story"
+          id="noticia-tempestade-solar"
+          data-noticia
+          data-categoria="Eventos"
+        >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
+            alt="Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA"
+            loading="lazy"
+          >
 
-    <section class="contact section-pad" id="contato">
-      <div class="container contact-panel">
-        <div class="contact-copy"><div class="section-kicker light"><span>05</span><i></i> FALE COM A ADVOGADA</div><h2>Precisa de orientação sobre um direito relacionado à sua saúde?</h2><p>Entre em contato para apresentar sua situação e verificar a possibilidade de atendimento.</p><a class="btn btn-gold" href="https://wa.me/5535999834316?text=Ol%C3%A1%2C%20Dra.%20Estela!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar pelo WhatsApp <span>↗</span></a></div>
-        <div class="contact-details">
-          <div class="contact-detail"><span class="detail-icon"><img class="social-icon whatsapp-mark" src="assets/whatsapp-gold.png" alt="WhatsApp"></span><div><small>WHATSAPP</small><a href="https://wa.me/5535999834316" target="_blank" rel="noopener">(35) 9.9983-4316</a></div></div>
-          <div class="contact-detail"><span class="detail-icon"><img class="social-icon brand-mark" src="assets/email-gold.png" alt="E-mail"></span><div><small>E-MAIL</small><a href="mailto:estelaoliveiraadvocacia@gmail.com">estelaoliveiraadvocacia@gmail.com</a></div></div>
-          <div class="contact-detail"><span class="detail-icon"><img class="social-icon brand-mark" src="assets/instagram-gold.png" alt="Instagram"></span><div><small>INSTAGRAM</small><a href="https://www.instagram.com/advogadaestelaoliveira/?hl=pt-br" target="_blank" rel="noopener">@adv.estelaoliveira</a></div></div>
-          <div class="contact-oab">Dra. Estela de Oliveira <span>OAB/MG 208.610</span></div>
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Eventos</span>
+            <h3>Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA</h3>
+            <p>
+              Pico vem de um buraco no Sol e cai das 18h às 21h de quinta e da 0h às 3h de
+              sexta. Ligação e 4G não passam pela camada que ela agita, e aurora fica longe
+              do Brasil.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <p>
+                A tempestade solar que virou manchete prometendo afetar celulares neste fim de
+                semana é uma G1, o nível mais fraco da escala de 1 a 5 da NOAA, a agência do
+                governo americano que prevê o clima espacial. O pico previsto cai na noite
+                desta quinta (26) e na madrugada de sexta (27), antes do sábado.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
+        <article
+          class="story"
+          id="noticia-alemanha-vai-testar"
+          data-noticia
+          data-categoria="Projetos"
+        >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
+            alt="Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige"
+            loading="lazy"
+          >
+
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Projetos</span>
+            <h3>Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige</h3>
+            <p>
+              O Ferdinand-Braun-Institut e a PTB, o equivalente alemão do Inmetro, recebem €
+              2,6 milhões para criar o método que aprova os diodos de cada usina e propor
+              uma norma mundial.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <p>
+                Uma usina de fusão nuclear a laser vai precisar de cerca de 100 milhões de
+                barras de diodo laser, e a Alemanha começou a montar o teste que vai dizer
+                quais delas servem. O projeto se chama ATLase e começou em 1º de outubro de
+                2026.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
+        <article
+          class="story"
+          id="noticia-rob-humanoide"
+          data-noticia
+          data-categoria="Escola"
+        >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
+            alt="Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um projeto para escolas professor robô."
+            loading="lazy"
+          >
+
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Escola</span>
+            <h3>
+              Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um
+              projeto para escolas professor robô.
+            </h3>
+            <p>
+              A montadora chinesa põe o IRON para treinar como vendedor nas próprias lojas
+              no começo de 2027, promete dezenas de milhares de unidades no ano e ainda não
+              deu o número do preço.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <p>
+                O robô humanoide da Xpeng, o IRON, vai custar mais ou menos o mesmo que um
+                carro elétrico quando chegar ao público, no segundo trimestre de 2027. A
+                montadora chinesa já marcou produção, treino e lançamento. Só o preço ficou
+                sem número.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
+        <article
+          class="story"
+          id="noticia-the-sims-4"
+          data-noticia
+          data-categoria="Games"
+        >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
+            alt="The Sims 4 dá pacotes grátis de criadores até 14 de janeiro"
+            loading="lazy"
+          >
+
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
+          <div class="story-content">
+            <span class="kicker">Games</span>
+            <h3>The Sims 4 dá pacotes grátis de criadores até 14 de janeiro</h3>
+            <p>
+              O Rock &amp; Carry, de Bostyny, abre a temporada a 0 Moola no Marketplace. A
+              EA promete oito semanas, e a lista da Polygon soma 13 pacotes, às segundas e
+              quintas.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <p>
+                A EA começou nesta quinta (26) a liberar, um de cada vez, pacotes grátis do
+                The Sims 4 feitos por criadores da comunidade, e a temporada vai de 26 de
+                novembro a 14 de janeiro. O primeiro, Rock &amp; Carry, já sai a 0 Moola no
+                Marketplace, a loja que fica dentro do jogo.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- TAG <p>: mensagem exibida quando a busca não encontra notícias.
+             hidden: mantém o aviso oculto até o JavaScript precisar mostrá-lo. -->
+        <p class="empty" id="mensagem-vazia" hidden>
+          Nenhuma notícia encontrada. Experimente outro termo.
+        </p>
+      </section>
+
+      <!-- =======================================================
+           ÁREA 04 — SOBRE O PROJETO
+           Edite equipe, professor e informações da escola aqui.
+      ======================================================== -->
+      <!-- TAG <section>: seção "Sobre" com informações do projeto e da equipe. -->
+      <section class="about" id="sobre">
+        <div>
+          <h2>Sobre o ETE NEWS</h2>
+
+          <p>
+            O ETE NEWS é um trabalho escolar desenvolvido para divulgar
+            notícias, talentos e iniciativas da comunidade escolar em
+            Arcoverde, Pernambuco.
+          </p>
+
+          <!-- TAG <div class="school-info">: agrupa os dados da escola e do trabalho. -->
+          <div class="school-info">
+            <p class="school-title">
+              ETE — Escola Técnica Estadual · Arcoverde - PE
+            </p>
+
+            <!-- TAG <strong>: destaca um texto com importância semântica (negrito). -->
+            <p><strong>Professor:</strong> Wellygton Carvalho</p>
+            <p><strong>Curso:</strong> Desenvolvimento de Sistemas</p>
+            <p><strong>Módulo:</strong> 2</p>
+            <p><strong>Desenvolvido por:</strong> Angélica, Gabriele e Kayko</p>
+          </div>
         </div>
+
+        <!-- TAG <aside>: conteúdo complementar, neste caso a nota editorial. -->
+        <aside>
+          <strong>Nota editorial</strong>
+          <p>
+            Site de demonstração. Confira as informações e as fontes
+            antes de publicar notícias reais.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         ÁREA 05 — RODAPÉ
+    ========================================================== -->
+    <!-- TAG <footer>: rodapé com créditos e informações finais do site. -->
+    <footer class="wrap">
+      <div>
+        <strong>ETE NEWS</strong>
+        <div>Jornal estudantil · Arcoverde, PE</div>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer-main"><a class="footer-brand" href="#inicio"><img src="assets/logo-estela.webp" alt="Logo Estela de Oliveira"><span><strong>ESTELA DE OLIVEIRA</strong><small>ADVOCACIA E ASSESSORIA JURÍDICA</small></span></a><p>Direito da Saúde<br>Atendimento estratégico e humanizado.</p><div class="footer-social">
-      <a class="footer-social-link" href="https://www.instagram.com/advogadaestelaoliveira/?hl=pt-br" target="_blank" rel="noopener" aria-label="Instagram da Dra. Estela"><img class="social-icon brand-mark" src="assets/instagram-gold.png" alt=""><span>Instagram</span></a>
-      <a class="footer-social-link" href="https://wa.me/5535999834316" target="_blank" rel="noopener" aria-label="WhatsApp da Dra. Estela"><img class="social-icon whatsapp-mark" src="assets/whatsapp-gold.png" alt="WhatsApp"><span>WhatsApp</span></a>
-      <a class="footer-social-link" href="mailto:estelaoliveiraadvocacia@gmail.com"><img class="social-icon brand-mark" src="assets/email-gold.png" alt=""><span>E-mail</span></a>
-    </div></div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Dra. Estela de Oliveira. Todos os direitos reservados.</span><span>Conteúdo informativo. Cada situação exige análise individual.</span><span class="dev-credit">Desenvolvido por <a href="https://www.instagram.com/dev_okyak/?hl=pt-br" target="_blank" rel="noopener">Dev. Okyak</a></span></div>
-  </footer>
+      <div>
+        Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+        <!-- TAG <br>: quebra a linha sem iniciar um novo parágrafo. -->
+        <br>
+        Desenvolvido por: Angélica · Gabriele · Kayko
+      </div>
+    </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/5535999834316?text=Ol%C3%A1%2C%20Dra.%20Estela!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Agendar atendimento pelo WhatsApp"><img class="social-icon whatsapp-mark" src="assets/whatsapp-navy.png" alt="WhatsApp"><b>Agendar</b></a>
-  <script src="script.js"></script>
-</body>
+    <!-- =========================================================
+         ÁREA 06 — JAVASCRIPT
+         Somente interações: filtro por categoria e busca.
+         Todo o conteúdo está no HTML; todo o visual está no CSS.
+    ========================================================== -->
+    <!--
+      TAG <script>: conecta o arquivo JavaScript que controla as interações.
+      src: caminho do arquivo JavaScript.
+      defer: executa o script depois que o HTML for interpretado.
+    -->
+    <script src="js/app.js" defer></script>
+  </body>
 </html>

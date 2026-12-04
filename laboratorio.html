@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETE NEWS | Laboratório de Código</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101820; --panel:#182632; --line:#344653; --text:#edf4f7; --muted:#a9bac5; --accent:#e0b34f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 Arial,sans-serif; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 20px; background:#0b1218; border-bottom:1px solid var(--line); }
+    header strong { font-size:17px; letter-spacing:.04em; }
+    header span { color:var(--muted); font-size:12px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; padding:14px; min-height:calc(100vh - 60px); }
+    .panel { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid var(--line); }
+    .panel-head h2 { margin:0; font-size:14px; }
+    .panel-head small { color:var(--muted); }
+    .preview-wrap { height:calc(100vh - 125px); min-height:500px; background:#fff; }
+    iframe { width:100%; height:100%; border:0; background:#fff; }
+    .editor { display:flex; flex-direction:column; min-height:calc(100vh - 90px); }
+    .tabs { display:flex; gap:6px; padding:10px 12px 0; }
+    .tab { border:1px solid var(--line); background:#111c25; color:var(--muted); padding:8px 14px; border-radius:7px 7px 0 0; cursor:pointer; font-weight:700; }
+    .tab.active { background:#263947; color:#fff; border-bottom-color:#263947; }
+    .editor-note { padding:9px 13px; color:var(--muted); font-size:12px; }
+    textarea { display:none; width:100%; flex:1; min-height:430px; resize:vertical; border:0; border-top:1px solid var(--line); outline:none; padding:15px; background:#0c151d; color:#d9e7ee; font:12px/1.65 Consolas,Monaco,monospace; tab-size:2; white-space:pre; }
+    textarea.active { display:block; }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 13px; border-top:1px solid var(--line); }
+    button.action { border:0; border-radius:6px; padding:9px 13px; background:var(--accent); color:#1b1b1b; font-weight:700; cursor:pointer; }
+    button.secondary { background:#2b3c49; color:var(--text); }
+    #status { color:var(--muted); font-size:12px; }
+    .help { padding:0 14px 12px; color:var(--muted); font-size:12px; }
+    @media(max-width:900px) { .layout { grid-template-columns:1fr; } .preview-wrap { height:65vh; min-height:420px; } .editor { min-height:620px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>ETE NEWS <span> / LABORATÓRIO DE CÓDIGO</span></strong>
+    <span>Edite os exemplos e veja o resultado na tela ao lado.</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Visualização ao vivo do site">
+      <div class="panel-head">
+        <h2>LIVE VIEW — SITE</h2>
+        <small>Pré-visualização</small>
+      </div>
+      <div class="preview-wrap">
+        <iframe id="preview" src="index.html" title="Visualização ao vivo do ETE NEWS"></iframe>
+      </div>
+    </section>
+
+    <section class="panel editor" aria-label="Editor de códigos">
+      <div class="panel-head">
+        <h2>EDITOR DE CÓDIGO</h2>
+        <small>HTML · CSS · JS</small>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Linguagem de programação">
+        <button class="tab active" type="button" data-tab="html">HTML</button>
+        <button class="tab" type="button" data-tab="css">CSS</button>
+        <button class="tab" type="button" data-tab="js">JS</button>
+      </div>
+      <div class="editor-note">Os exemplos abaixo alteram uma área de demonstração no site. O conteúdo original das notícias é preservado.</div>
+
+      <textarea id="code-html" class="active" spellcheck="false" aria-label="Código HTML"><section class="aula-demo">
+  <p class="demo-etiqueta">EXPERIMENTO AO VIVO</p>
+  <h2 id="demo-titulo">Meu primeiro teste no ETE NEWS</h2>
+  <p class="demo-texto">Edite este HTML, CSS ou JavaScript e observe a mudança na visualização ao lado.</p>
+  <img class="demo-imagem" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Ambiente de estudo e trabalho">
+  <hr>
+  <p id="demo-mensagem">Esta é uma área de demonstração.</p>
+</section></textarea>
+
+      <textarea id="code-css" spellcheck="false" aria-label="Código CSS">/* CORES: experimente trocar os valores. */
+.aula-demo {
+  --cor-fundo: #f5f1e8;
+  --cor-texto: #1b1b1b;
+  --cor-destaque: #9c2425;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+
+  /* ORIENTAÇÃO: row (lado a lado) ou column (um abaixo do outro). */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  /* BORDA e ESPAÇAMENTO. */
+  border: 3px solid var(--cor-destaque);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px;
+  font-family: Arial, sans-serif;
+}
+
+/* TAMANHO DA LETRA e ALINHAMENTO. */
+.aula-demo h2 {
+  color: var(--cor-destaque);
+  font-size: 30px;
+  text-align: left;
+  margin: 0;
+}
+
+.aula-demo .demo-texto {
+  font-size: 16px;
+  text-align: left;
+  white-space: normal; /* normal quebra linha; nowrap mantém em uma linha. */
+}
+
+/* TAMANHO da imagem e orientação do corte. */
+.aula-demo .demo-imagem {
+  width: 100%;
+  max-width: 420px;
+  height: 190px;
+  object-fit: cover;
+  border: 4px solid #d4c6b3;
+  border-radius: 8px;
+}
+
+/* LINHA DE SEPARAÇÃO. */
+.aula-demo hr {
+  width: 100%;
+  border: 0;
+  border-top: 2px solid var(--cor-destaque);
+}</textarea>
+
+      <textarea id="code-js" spellcheck="false" aria-label="Código JavaScript">// Este código roda dentro da página de demonstração.
+const titulo = document.querySelector('#demo-titulo');
+const mensagem = document.querySelector('#demo-mensagem');
+
+if (titulo && mensagem) {
+  titulo.addEventListener('click', () => {
+    mensagem.textContent = 'Você clicou no título! O JavaScript está funcionando.';
+  });
+}</textarea>
+
+      <div class="actions">
+        <button class="action" id="aplicar" type="button">Aplicar código</button>
+        <button class="action secondary" id="restaurar" type="button">Restaurar exemplo</button>
+        <span id="status" role="status">Pronto para editar.</span>
+      </div>
+      <div class="help">Dica: altere propriedades como <b>color</b>, <b>flex-direction</b>, <b>width</b>, <b>border</b>, <b>font-size</b>, <b>text-align</b> e <b>white-space</b>. Depois clique em “Aplicar código”.</div>
+    </section>
+  </main>
+
+  <script>
+    const preview = document.getElementById('preview');
+    const editors = {
+      html: document.getElementById('code-html'),
+      css: document.getElementById('code-css'),
+      js: document.getElementById('code-js')
+    };
+    const statusText = document.getElementById('status');
+    const initialCode = {
+      html: editors.html.value,
+      css: editors.css.value,
+      js: editors.js.value
+    };
+
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((item) => item.classList.remove('active'));
+        Object.values(editors).forEach((editor) => editor.classList.remove('active'));
+        tab.classList.add('active');
+        editors[tab.dataset.tab].classList.add('active');
+      });
+    });
+
+    function aplicarCodigo() {
+      try {
+        const doc = preview.contentDocument;
+        if (!doc) throw new Error('Não foi possível acessar a pré-visualização.');
+
+        let area = doc.getElementById('lab-demo-area');
+        if (!area) {
+          area = doc.createElement('div');
+          area.id = 'lab-demo-area';
+          const main = doc.querySelector('main');
+          if (!main) throw new Error('A página não possui uma área principal <main>.');
+          main.prepend(area);
+        }
+
+        area.innerHTML = editors.html.value;
+        let style = doc.getElementById('lab-live-style');
+        if (!style) {
+          style = doc.createElement('style');
+          style.id = 'lab-live-style';
+          doc.head.appendChild(style);
+        }
+        style.textContent = editors.css.value;
+
+        const antigoScript = doc.getElementById('lab-live-script');
+        if (antigoScript) antigoScript.remove();
+        const script = doc.createElement('script');
+        script.id = 'lab-live-script';
+        script.textContent = editors.js.value;
+        doc.body.appendChild(script);
+
+        statusText.textContent = 'Código aplicado na visualização ao vivo.';
+      } catch (erro) {
+        statusText.textContent = erro.message + ' Abra o projeto por um servidor local (ex.: Live Server).';
+      }
+    }
+
+    document.getElementById('aplicar').addEventListener('click', aplicarCodigo);
+    document.getElementById('restaurar').addEventListener('click', () => {
+      editors.html.value = initialCode.html;
+      editors.css.value = initialCode.css;
+      editors.js.value = initialCode.js;
+      aplicarCodigo();
+      statusText.textContent = 'Exemplos originais restaurados.';
+    });
+
+    preview.addEventListener('load', aplicarCodigo);
+  </script>
+</body>
+</html>
