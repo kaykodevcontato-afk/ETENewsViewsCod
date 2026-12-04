@@ -33,11 +33,11 @@
         </div>
       </div>
 
-      <!-- Área com o nome e a descrição do jornal. -->
+      <!-- CABEÇALHO PRINCIPAL: nome e frase de apresentação do jornal. -->
       <div class="mast wrap">
         <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
 
-        <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
+        <!-- H1: título principal do site. A letra T é um botão para testar o HTML sem CSS. -->
         <h1>
           E
           <!--
@@ -54,14 +54,7 @@
             aria-pressed="false"
             title="Alternar visualização HTML/CSS"
           >T</button>
-          E NEW<a
-            class="lab-secret-link"
-            href="https://kaykodevcontato-afk.github.io/ETENewsViewsCod/laboratorio.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Abrir laboratório HTML do ETE NEWS em nova aba"
-            title="Laboratório ETE NEWS"
-          >S</a>
+          E NEWS
         </h1>
 
         <!-- P: parágrafo de texto. -->
@@ -150,8 +143,7 @@
       </nav>
     </header>
 
-    <!-- Seção do site. -->
-    <!-- MAIN: conteúdo principal do site. -->
+    <!-- MAIN: conteúdo principal da página, incluindo destaque e lista de notícias. -->
     <main class="wrap" id="conteudo">
       <!-- Informações da edição do jornal. -->
       <div class="edition">
@@ -159,7 +151,7 @@
         <span>ETE — ESCOLA TÉCNICA ESTADUAL · ARCOVERDE / PE</span>
       </div>
 
-      <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE -->
+      <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE: este bloco mostra a matéria principal. -->
       <!-- DESTAQUE PRINCIPAL: altere a foto e os textos diretamente neste bloco HTML. -->
       <!-- SECTION: área da notícia em destaque. -->
       <section
@@ -215,7 +207,7 @@
         >
       </section>
 
-      <!-- ÁREA 03B — LISTA DE NOTÍCIAS -->
+      <!-- ÁREA 03B — LISTA DE NOTÍCIAS: cada ARTICLE representa um cartão. -->
       <!-- Título da lista de notícias. -->
       <div class="sectionhead">
         <h2 id="titulo-noticias">Últimas notícias</h2>
@@ -537,6 +529,8 @@
       src: caminho do arquivo JavaScript.
       defer: executa o script depois que o HTML for interpretado.
     -->
+    <!-- JAVASCRIPT: conecta as interações da página (busca, filtros e botão HTML/CSS). -->
+    <!-- src informa onde está o arquivo; defer espera o HTML terminar de carregar. -->
     <script src="js/app.js" defer></script>
   </body>
 </html>

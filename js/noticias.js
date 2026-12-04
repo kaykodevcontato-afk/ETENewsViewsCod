@@ -1,27 +1,16 @@
 /* ==========================================================================
    ETE NEWS — CADASTRO DE NOTÍCIAS (js/noticias.js)
-   EDITE ESTE ARQUIVO PARA PUBLICAR OU ALTERAR MATÉRIAS.
-   Cada objeto dentro do array NOTICIAS representa uma notícia do jornal.
 
-   CAMPOS:
-   id        = identificador único usado no endereço da matéria.
-   categoria = Todas não é cadastro; use Escola, Tecnologia, Projetos,
-               Eventos ou Games.
-   titulo    = manchete exibida no site.
-   resumo    = texto curto exibido nos cartões e no destaque.
-   data      = formato AAAA-MM-DD.
-   autor     = responsável pelo texto.
-   imagem    = endereço da imagem ou caminho dentro de assets/imagens/.
-   destaque  = true para priorizar a matéria no topo da categoria.
-   conteudo  = lista de parágrafos da matéria completa.
+   Este arquivo guarda os dados das notícias em uma lista chamada NOTICIAS.
+   Cada conjunto entre { } representa uma notícia.
+   Edite os textos e endereços das imagens para atualizar as matérias.
 
-   COMO ADICIONAR:
-   1. Copie um objeto completo.
-   2. Cole antes do fechamento ]; do array.
-   3. Altere os campos e use um id que ainda não exista.
-   4. Separe os objetos com vírgula.
+   CAMPOS: id identifica a notícia; categoria organiza; titulo é a manchete;
+   resumo é a apresentação; data usa AAAA-MM-DD; autor identifica o texto;
+   imagem recebe o endereço da foto; conteudo guarda os parágrafos completos.
    ========================================================================== */
 
+// ARRAY: lista de notícias. Cada objeto entre chaves representa uma matéria.
 const NOTICIAS = [
     {
         id: 'projetos-tecnologia',

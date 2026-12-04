@@ -1,16 +1,13 @@
 /* ==========================================================================
    ETE NEWS — INTERAÇÕES (js/app.js)
 
-   RESPONSABILIDADE DESTE ARQUIVO:
-   - Filtrar notícias por categoria.
-   - Pesquisar notícias pelo texto.
-   - Atualizar o contador e a mensagem de resultados.
+   JavaScript adiciona comportamento ao site. Neste arquivo estão: busca,
+   filtro por categoria, contador de notícias e botão para desligar o CSS.
 
-   O CONTEÚDO fica no index.html.
-   A APARÊNCIA fica em css/style.css.
-   Não cadastre títulos, textos ou imagens neste arquivo.
-========================================================================== */
+   HTML = estrutura e conteúdo. CSS = aparência. JavaScript = interações.
+   ========================================================================== */
 
+// LISTA: categorias que o visitante pode selecionar no menu.
 const categoriasDisponiveis = [
     'Todas',
     'Escola',
@@ -20,6 +17,7 @@ const categoriasDisponiveis = [
     'Games'
 ];
 
+// getElementById procura no HTML um elemento pelo valor do atributo id.
 const campoBusca = document.getElementById('termo');
 const formularioBusca = document.getElementById('busca');
 const listaNoticias = document.querySelectorAll('[data-noticia]');
@@ -45,6 +43,7 @@ document.querySelectorAll('[data-cat]').forEach((link) => {
 });
 
 /* 3. ATUALIZA OS ELEMENTOS QUE JÁ EXISTEM NO HTML. */
+// FUNÇÃO PRINCIPAL: verifica a categoria e o texto digitado.
 function filtrarNoticias() {
     const termo = campoBusca.value
         .trim()
@@ -97,6 +96,7 @@ function filtrarNoticias() {
 }
 
 /* 4. PESQUISA ENQUANTO O VISITANTE DIGITA. */
+// input acontece sempre que o visitante digita no campo de busca.
 campoBusca.addEventListener('input', filtrarNoticias);
 
 /* 5. PERMITE PESQUISAR TAMBÉM AO PRESSIONAR ENTER. */

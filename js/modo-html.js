@@ -1,7 +1,10 @@
 /* =========================================================
    MODO DE DEMONSTRAÇÃO — HTML sem CSS
-   O clique na letra "T" do título ETE NEWS alterna a folha
-   de estilos, permitindo comparar a estrutura HTML pura.
+
+   Este arquivo é usado em noticia.html. Ao clicar na letra T,
+   o JavaScript ativa ou desativa o arquivo css/style.css.
+
+   addEventListener("click", ...) executa uma função quando há um clique.
    ========================================================= */
 
 const botaoModoHTML = document.getElementById('alternar-html');

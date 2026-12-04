@@ -1,18 +1,17 @@
 /* ==========================================================================
-   ETE NEWS — FOLHA DE ESTILOS (css/style.css)
-   Este arquivo controla somente a aparência visual do portal.
+   ETE NEWS — FOLHA DE ESTILOS (CSS)
 
-   GUIA DE LEITURA:
-   1. :root             -> cores reutilizáveis do projeto.
-   2. body / .wrap      -> fonte, fundo e largura geral.
-   3. cabeçalho / nav   -> topo, título e menu.
-   4. .lead / .story    -> destaque e cartões de notícias.
-   5. .about / footer   -> apresentação do trabalho e rodapé.
-   6. :focus-visible    -> acessibilidade pelo teclado.
-   7. @media            -> adaptação para tablet e celular.
-   8. .article-page    -> visual da página de leitura da matéria.
+   O CSS controla a aparência do site: cores, tamanhos, espaços e organização.
 
-   Para trocar as cores principais, altere as variáveis dentro de :root.
+   COMO ESTUDAR ESTE ARQUIVO:
+   1. :root       -> guarda as cores que podem ser reutilizadas.
+   2. body        -> define a aparência geral da página.
+   3. cabeçalho   -> organiza o nome do jornal e o menu.
+   4. notícias    -> organiza imagens, títulos e cartões.
+   5. rodapé      -> apresenta informações finais do projeto.
+   6. @media      -> adapta o site para telas menores.
+
+   DICA: altere um valor por vez e salve o arquivo para observar o resultado.
    ========================================================================== */
 
 /* =======================================================
@@ -24,7 +23,9 @@ ETE NEWS — CSS DIDÁTICO
 5. Layout para celular
 6. Página da matéria
 ======================================================= */
-/* [CSS 01] PALETA DE CORES — altere as variáveis abaixo para mudar o tema. */
+/* [CSS 01] PALETA DE CORES.
+   :root permite criar variáveis que podem ser usadas em várias partes do CSS.
+   Exemplo: color: var(--ink) usa a cor guardada em --ink. */
 :root {
     /* Altere estas cores para personalizar o jornal. */
     --paper:#f5f1e8;
@@ -64,7 +65,9 @@ button,input {
     margin:auto
 }
 
-/* [CSS 02] CABEÇALHO E MENU — topo, logotipo, navegação e busca. */
+/* [CSS 02] CABEÇALHO E MENU.
+   O ponto (.) seleciona uma classe do HTML. Exemplo: .wrap seleciona class="wrap".
+   As propriedades abaixo controlam alinhamento, espaço, fonte e cores. */
 .top {
     border-bottom:1px solid var(--ink);
     padding:8px 0;
@@ -186,7 +189,9 @@ nav {
     cursor:pointer
 }
 
-/* [CSS 03] NOTÍCIAS — edição, destaque, imagens, cartões e títulos. */
+/* [CSS 03] NOTÍCIAS.
+   display: grid organiza os elementos em colunas.
+   gap cria espaço entre eles. As demais regras ajustam texto e imagens. */
 .edition {
     display:flex;
     justify-content:space-between;
@@ -334,7 +339,8 @@ nav {
     grid-column:1/-1
 }
 
-/* [CSS 04] SOBRE E RODAPÉ — apresentação do projeto e créditos. */
+/* [CSS 04] SOBRE E RODAPÉ.
+   Estas regras organizam a apresentação do projeto e os créditos da equipe. */
 .about {
     background:#e9e2d4;
     margin:37px 0 0;
@@ -394,7 +400,9 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     outline-offset:3px
 }
 
-/* [CSS 05] RESPONSIVIDADE — ajustes para tablets e celulares. */
+/* [CSS 05] RESPONSIVIDADE.
+   @media aplica regras quando a tela tem determinada largura.
+   Assim o site se adapta a celulares e tablets. */
 @media(max-width:760px) {
     .lead {
         grid-template-columns:1fr
@@ -457,7 +465,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 
 }
 
-/* [CSS 06] PÁGINA DA MATÉRIA — largura, título, texto e imagem da notícia. */
+/* [CSS 06] PÁGINA DA MATÉRIA.
+   Estas classes também são usadas em noticia.html para mostrar o texto completo. */
 .article-page {
     max-width: 850px;
     margin: 32px auto;
@@ -495,7 +504,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     color: var(--red);
 }
 
-/* [CSS 07] IDENTIFICAÇÃO DO TRABALHO — os textos são editados no index.html. */
+/* [CSS 07] IDENTIFICAÇÃO DO TRABALHO.
+   O conteúdo fica no HTML; aqui definimos apenas sua aparência. */
 .school-info {
     margin-top:18px;
     padding:14px 17px;
@@ -519,7 +529,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 }
 
 
-/* BOTÃO DE DEMONSTRAÇÃO — alterna para a estrutura HTML sem estilos CSS. */
+/* BOTÃO DE DEMONSTRAÇÃO.
+   O JavaScript desativa temporariamente a folha de estilos para mostrar o HTML puro. */
 .demo-controls {
   display: flex;
   justify-content: flex-end;
@@ -551,7 +562,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 }
 
 
-/* A letra T do logotipo é o acionador discreto do modo HTML. */
+/* A letra T do logotipo funciona como botão para ligar e desligar o CSS. */
 .html-mode-trigger {
     all: unset;
     display: inline;
@@ -568,8 +579,8 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 
 
 /* =========================================================
-   ÁREA 08 — CONTEÚDO CADASTRADO DIRETAMENTE NO HTML
-   As imagens e os textos agora ficam no index.html.
+   ÁREA 08 — CONTEÚDO DO HTML
+   O HTML guarda os textos e as imagens; o CSS define como eles aparecem.
 ========================================================= */
 
 .lead-image {
@@ -637,19 +648,4 @@ button:focus-visible,a:focus-visible,input:focus-visible {
         min-height: 220px;
         max-height: 340px;
     }
-}
-
-
-/* Link discreto na letra S: mantém a aparência original do logotipo. */
-.mast h1 .lab-secret-link {
-    color: inherit;
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.mast h1 .lab-secret-link:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-    border-radius: 2px;
 }

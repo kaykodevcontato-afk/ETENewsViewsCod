@@ -1,10 +1,13 @@
 /* ==========================================================================
    ETE NEWS — FUNÇÕES COMPARTILHADAS (js/utilidades.js)
-   Estas funções são usadas tanto na página inicial quanto na página da matéria.
+
+   Uma função é um bloco de código que executa uma tarefa.
+   As funções deste arquivo podem ser usadas na página inicial e na matéria.
    ========================================================================== */
 
 // 1. FORMATAÇÃO DE DATA
 // Converte AAAA-MM-DD em uma data legível no padrão brasileiro.
+// FUNÇÃO: recebe uma data e devolve o formato usado no Brasil.
 function formatarData(data) {
     return new Date(data + 'T12:00:00').toLocaleDateString('pt-BR', {
         day: '2-digit',
@@ -15,6 +18,7 @@ function formatarData(data) {
 
 // 2. PROTEÇÃO DE TEXTO INSERIDO NO HTML
 // Escapa caracteres especiais para que o texto não seja interpretado como HTML.
+// FUNÇÃO: prepara o texto antes de inseri-lo na página.
 function escaparHTML(texto) {
     const elemento = document.createElement('span');
     elemento.textContent = String(texto);
@@ -26,6 +30,7 @@ function escaparHTML(texto) {
 
 // 3. LINK PARA A PÁGINA COMPLETA DA NOTÍCIA
 // O ID identifica a notícia e encodeURIComponent protege caracteres especiais.
+// FUNÇÃO: cria o endereço para abrir a notícia completa.
 function linkNoticia(noticia) {
     return 'noticia.html?id=' + encodeURIComponent(noticia.id);
 }
@@ -50,6 +55,7 @@ const ILUSTRACAO = `
 
 // 5. MONTAGEM DA IMAGEM
 // Usa a foto cadastrada; se não existir, mostra um marcador ou a ilustração.
+// FUNÇÃO: cria o HTML da imagem ou uma ilustração quando não há foto.
 function montarImagem(noticia, classe) {
     let imagem;
 
