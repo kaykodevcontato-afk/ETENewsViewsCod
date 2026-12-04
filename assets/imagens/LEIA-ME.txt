@@ -1,0 +1,8 @@
+PASTA DE IMAGENS DO ETE NEWS
+
+Coloque nesta pasta as imagens utilizadas nas notícias do site.
+Exemplo de caminho no HTML:
+<img src="assets/imagens/foto-noticia.jpg" alt="Descrição da imagem">
+
+Use nomes simples nos arquivos, sem espaços ou acentos.
+Esta pasta foi criada; as imagens ainda precisam ser adicionadas.
